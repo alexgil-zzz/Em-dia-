@@ -399,6 +399,8 @@ input[type=range]{width:100%}
 @media (max-width:860px){ .tut-card{bottom:calc(84px + env(safe-area-inset-bottom));flex-direction:column;align-items:center} .tut-guia{margin:0 0 -26px;width:112px;flex-basis:auto} .tut-guia>img{width:112px;height:112px} .tut-balao{padding:30px 18px 14px;width:100%} .av-saud{width:48px;height:48px;vertical-align:-8px;margin-right:10px} }
 @media (prefers-reduced-motion:reduce){.tut-halter,.respira,.tut-card{animation:none}}
 
+/* CD-INICIO */
+
 /* cardápio */
 .cd-abas{display:flex;gap:8px;overflow-x:auto;margin:-4px 0 16px;padding-bottom:2px}
 .cd-abas button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font:inherit;font-size:14px;color:var(--plum-2);cursor:pointer}
@@ -449,7 +451,42 @@ input[type=range]{width:100%}
 .cd-rodape{font-size:12px;margin:16px 0 0}
 @media (max-width:640px){ .cd-det{padding-left:16px} .cd-grade{grid-template-columns:1fr} }
 .cd-treino{justify-content:flex-start;margin:12px 2px 0;font-size:14.5px}
-</style>
+.cd-falta{border:1.5px dashed var(--lilac);background:transparent;padding:14px;font:inherit;color:var(--plum-2);cursor:pointer;text-align:left;width:100%}
+/* início do dia */
+.dia-grade{margin-bottom:18px}
+.dia-perg{margin:2px 0 8px;color:var(--muted);font-size:14px}
+.dia-humor{display:flex;gap:6px;margin-bottom:12px}
+.dia-humor button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit}
+.dia-humor span{font-size:24px;line-height:1.1} .dia-humor small{font-size:11px;color:var(--muted)}
+.dia-humor button.on{background:var(--lilac-2);border-color:var(--plum);box-shadow:0 0 0 1px var(--plum)}
+.dia-checks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.dia-foco input{font-size:14.5px}
+.dia-gota{position:relative;width:86px;height:86px;flex:0 0 86px} .dia-gota svg{width:100%;height:100%}
+.dia-gota b{position:absolute;inset:0;display:grid;place-items:center;color:#4f84a8;font-size:17px}
+.dia-ref{align-items:center} .dia-ref.ok .t{color:var(--muted);text-decoration:line-through}
+.dia-ok{width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:1.5px dashed var(--lilac);background:var(--card);font-size:16px;cursor:pointer;display:grid;place-items:center;color:var(--plum)}
+.dia-ref.ok .dia-ok{background:var(--plum);border:0;color:#fff}
+.dia-ic{width:34px;height:34px;flex:0 0 34px;border-radius:12px;background:var(--beige-2);display:grid;place-items:center;font-size:18px}
+.dia-saude .li.ok .t{color:var(--muted)}
+.dia-lemb .chk{display:flex;width:100%;justify-content:flex-start;margin:6px 0}
+/* calendário de pendências */
+.pc-sem,.pc-mes{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.pc-sem span{font-size:12px;color:var(--muted);padding:4px 0}
+.pc-dia{aspect-ratio:1;border:1px solid var(--line);background:var(--card);border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:inherit;padding:0}
+.pc-dia b{font-size:14px;font-weight:500;color:var(--ink)} .pc-dia span{display:flex;gap:2px;height:6px} .pc-dia i{width:6px;height:6px;border-radius:50%}
+.pc-dia.hoje{border-color:var(--lilac);background:var(--lilac-2)} .pc-dia.on{background:var(--plum);border-color:var(--plum)} .pc-dia.on b{color:#fff}
+.pc-dia.atras{box-shadow:inset 0 -3px 0 var(--bad)}
+/* pop-up de lembrete */
+#lembPop{position:fixed;z-index:110;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;width:min(460px,calc(100% - 20px));background:var(--card);border-radius:22px;box-shadow:0 18px 44px rgba(47,34,48,.3);padding:16px 16px 14px;display:flex;gap:14px;align-items:flex-start;transition:transform .35s cubic-bezier(.2,.9,.3,1.3),opacity .25s;border:1px solid var(--line)}
+#lembPop.show{transform:translate(-50%,0);opacity:1}
+.lp-emo{font-size:34px;width:56px;height:56px;flex:0 0 56px;border-radius:18px;background:linear-gradient(135deg,var(--rose-2),var(--lilac-2));display:grid;place-items:center;animation:lpPula 1.4s ease-in-out infinite}
+@keyframes lpPula{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.lp-txt{flex:1;min-width:0} .lp-txt b{color:var(--plum);font-size:16px} .lp-txt p{margin:3px 0 10px;font-size:14px;color:var(--ink)}
+.lp-acoes{display:flex;gap:6px;flex-wrap:wrap}
+.lp-x{position:absolute;top:6px;right:10px;border:0;background:transparent;font-size:22px;color:var(--muted);cursor:pointer}
+@media (max-width:860px){ #lembPop{bottom:calc(84px + env(safe-area-inset-bottom))} }
+@media (prefers-reduced-motion:reduce){ .lp-emo{animation:none} }
+/* CD-FIM */</style>
 </head>
 <body>
 <div id="app"><div class="empty" style="padding-top:120px">carregando…</div></div>
@@ -2996,6 +3033,13 @@ const PRATOS = {
     ["c5", "Overnight de aveia", "🫙", "5 min (na noite antes)", [["Aveia em flocos", "merc"], ["Leite", "lat"], ["Morango ou banana", "horti"], ["Mel", "merc"]], "À noite, misture 4 colheres de aveia com meio copo de leite num pote. De manhã, cubra com fruta e mel. É só pegar e ir.", ["prepara antes", "sem fogão"]],
     ["c6", "Vitamina de banana com aveia", "🥤", "5 min", [["Banana", "horti"], ["Leite", "lat"], ["Aveia em flocos", "merc"]], "Bata 1 banana, 1 copo de leite e 2 colheres de aveia no liquidificador.", ["rápido", "fácil de levar"]],
     ["c7", "Pão integral com pasta de amendoim", "🥜", "3 min", [["Pão integral", "pad"], ["Pasta de amendoim", "merc"], ["Banana", "horti"]], "Passe pasta de amendoim no pão e cubra com rodelas de banana.", ["energia", "sem fogão"]],
+    ["c8", "Crepioca de queijo", "🥞", "8 min", [["Ovos", "carne"], ["Goma de tapioca", "merc"], ["Queijo muçarela", "lat"]], "Bata 1 ovo com 2 colheres de goma, despeje na frigideira, vire e recheie com queijo.", ["proteína", "rápido"]],
+    ["c9", "Panqueca de banana", "🥞", "10 min", [["Banana", "horti"], ["Ovos", "carne"], ["Aveia em flocos", "merc"]], "Amasse 1 banana, misture 1 ovo e 2 colheres de aveia. Doure pequenas panquecas na frigideira.", ["doce", "sem açúcar"]],
+    ["c10", "Mingau de aveia com canela", "🥣", "7 min", [["Aveia em flocos", "merc"], ["Leite", "lat"], ["Canela", "merc"]], "Cozinhe 3 colheres de aveia em 1 copo de leite mexendo até engrossar. Canela por cima.", ["quentinho", "sustenta"]],
+    ["c11", "Pão de queijo com café com leite", "☕", "15 min", [["Pão de queijo congelado", "merc"], ["Leite", "lat"], ["Café", "merc"]], "Asse 4 pãezinhos de queijo na air fryer ou forno e acompanhe com café com leite.", ["fim de semana"]],
+    ["c12", "Sanduíche natural de frango", "🥪", "5 min", [["Pão integral", "pad"], ["Peito de frango", "carne"], ["Cenoura", "horti"], ["Requeijão light", "lat"]], "Misture frango desfiado, cenoura ralada e requeijão. Recheie o pão.", ["fácil de levar", "proteína"]],
+    ["c13", "Açaí na tigela com banana", "🍇", "5 min", [["Polpa de açaí", "merc"], ["Banana", "horti"], ["Granola", "merc"]], "Bata a polpa com meia banana, cubra com banana e granola. Bom de vez em quando.", ["especial"]],
+    ["c14", "Ovos cozidos e mamão", "🥚", "12 min", [["Ovos", "carne"], ["Mamão", "horti"]], "Cozinhe ovos no domingo para a semana. Pegue 2 com uma fatia de mamão.", ["prepara antes", "sem fogão"]],
   ],
   almoco: [
     ["a1", "Frango grelhado, arroz, feijão e salada", "🍗", "30 min", [["Peito de frango", "carne"], ["Arroz", "merc"], ["Feijão", "merc"], ["Alface", "horti"], ["Tomate", "horti"], ["Cenoura", "horti"]], "Tempere filés de frango com alho, sal e limão e grelhe. Arroz e feijão da semana. Salada separada num potinho para não murchar.", ["marmita", "clássico"]],
@@ -3005,6 +3049,13 @@ const PRATOS = {
     ["a5", "Tilápia com purê de abóbora", "🐟", "30 min", [["Filé de tilápia", "carne"], ["Abóbora cabotiá", "horti"], ["Arroz", "merc"], ["Limão", "horti"]], "Tempere o peixe com limão e sal e asse ou grelhe. Cozinhe a abóbora e amasse com uma colher de manteiga.", ["marmita", "leve"]],
     ["a6", "Omelete de forno com legumes", "🥚", "35 min", [["Ovos", "carne"], ["Espinafre", "horti"], ["Tomate", "horti"], ["Queijo muçarela", "lat"], ["Arroz", "merc"], ["Feijão", "merc"]], "Bata 6 ovos com legumes picados e queijo, coloque numa forma untada e asse por 25 min. Corte em quadrados para a semana.", ["marmita", "barato"]],
     ["a7", "Macarrão integral à bolonhesa", "🍝", "25 min", [["Macarrão integral", "merc"], ["Carne moída", "carne"], ["Molho de tomate", "merc"], ["Cenoura", "horti"]], "Refogue a carne, junte molho de tomate e cenoura ralada. Misture ao macarrão cozido.", ["marmita", "conforto"]],
+    ["a8", "Arroz, feijão, ovo e couve", "🥬", "20 min", [["Ovos", "carne"], ["Couve", "horti"], ["Arroz", "merc"], ["Feijão", "merc"]], "Refogue couve fatiada fininha com alho. Sirva com arroz, feijão e um ovo frito ou cozido.", ["marmita", "barato"]],
+    ["a9", "Frango xadrez com arroz", "🥢", "25 min", [["Peito de frango", "carne"], ["Pimentão", "horti"], ["Cebola", "horti"], ["Shoyu", "merc"], ["Arroz", "merc"]], "Doure o frango em cubos, junte pimentão e cebola em cubos e um pouco de shoyu. Sirva com arroz.", ["marmita", "diferente"]],
+    ["a10", "Carne de panela com batata e cenoura", "🍲", "50 min (pressão: 30)", [["Acém ou músculo", "carne"], ["Batata", "horti"], ["Cenoura", "horti"], ["Arroz", "merc"]], "Doure a carne em cubos, cubra com água e cozinhe na pressão por 25 min. Junte batata e cenoura e cozinhe mais 5.", ["marmita", "congela bem"]],
+    ["a11", "Quibe de forno com salada", "🥙", "45 min", [["Carne moída", "carne"], ["Trigo para quibe", "merc"], ["Hortelã", "horti"], ["Alface", "horti"]], "Hidrate o trigo, misture com a carne, hortelã e sal. Asse numa forma por 30 min e corte em quadrados.", ["marmita", "congela bem"]],
+    ["a12", "Lasanha de abobrinha", "🥒", "45 min", [["Abobrinha", "horti"], ["Carne moída", "carne"], ["Molho de tomate", "merc"], ["Queijo muçarela", "lat"]], "Fatie a abobrinha em lâminas, intercale com carne moída ao sugo e queijo. Forno por 25 min.", ["marmita", "low carb"]],
+    ["a13", "Frango com quiabo e angu", "🍲", "40 min", [["Coxa e sobrecoxa", "carne"], ["Quiabo", "horti"], ["Fubá", "merc"]], "Cozinhe o frango temperado, junte o quiabo no fim. Angu: fubá cozido em água com sal, mexendo.", ["marmita", "mineiro"]],
+    ["a14", "Arroz de forno com frango e legumes", "🍚", "35 min", [["Arroz", "merc"], ["Peito de frango", "carne"], ["Ervilha e milho", "merc"], ["Queijo muçarela", "lat"]], "Misture arroz pronto, frango desfiado, ervilha e milho. Cubra com queijo e leve ao forno por 15 min.", ["marmita", "aproveita sobras"]],
   ],
   lanche: [
     ["l1", "Fruta + castanhas", "🍎", "1 min", [["Maçã ou pera", "horti"], ["Castanhas ou amendoim", "merc"]], "Uma fruta e um punhadinho de castanhas. Fácil de levar na bolsa.", ["na bolsa", "sem fogão"]],
@@ -3014,6 +3065,13 @@ const PRATOS = {
     ["l5", "Torrada com cottage e tomate", "🍅", "3 min", [["Torrada integral", "pad"], ["Queijo cottage", "lat"], ["Tomate", "horti"]], "Torradas com cottage e tomatinho picado com orégano.", ["salgadinho", "rápido"]],
     ["l6", "Pipoca de panela", "🍿", "6 min", [["Milho de pipoca", "merc"]], "Pipoca com pouquinho de óleo e uma pitada de sal.", ["salgadinho", "barato"]],
     ["l7", "Ovo cozido + fruta", "🥚", "10 min", [["Ovos", "carne"], ["Banana", "horti"]], "Cozinhe alguns ovos no domingo e guarde na geladeira. Pegue um com uma fruta.", ["proteína", "prepara antes"]],
+    ["l8", "Mix de frutas picadas", "🍉", "5 min", [["Mamão", "horti"], ["Melão ou melancia", "horti"], ["Uva", "horti"]], "Pique as frutas no começo da semana e deixe em potinhos na geladeira.", ["refrescante", "prepara antes"]],
+    ["l9", "Bolinho de caneca de banana", "☕", "3 min", [["Banana", "horti"], ["Ovos", "carne"], ["Aveia em flocos", "merc"], ["Cacau em pó", "merc"]], "Na caneca: 1 banana amassada, 1 ovo, 2 colheres de aveia e 1 de cacau. Micro-ondas por 2 min.", ["doce", "quentinho"]],
+    ["l10", "Sanduíche de pasta de atum", "🥪", "5 min", [["Atum em lata", "merc"], ["Pão integral", "pad"], ["Requeijão light", "lat"]], "Misture atum escorrido com requeijão e recheie o pão.", ["proteína", "salgadinho"]],
+    ["l11", "Palitos de cenoura e pepino com requeijão", "🥕", "5 min", [["Cenoura", "horti"], ["Pepino", "horti"], ["Requeijão light", "lat"]], "Corte em palitos e mergulhe no requeijão. Crocante e leve.", ["crocante", "leve"]],
+    ["l12", "Romeu e Julieta", "🧀", "1 min", [["Queijo minas", "lat"], ["Goiabada", "merc"]], "Uma fatia de queijo minas com uma fatia fina de goiabada.", ["doce", "sem fogão"]],
+    ["l13", "Biscoito de arroz com pasta de amendoim", "🍘", "1 min", [["Biscoito de arroz", "merc"], ["Pasta de amendoim", "merc"]], "2 ou 3 biscoitos com uma camada fina de pasta de amendoim.", ["na bolsa", "energia"]],
+    ["l14", "Smoothie de morango", "🍓", "5 min", [["Morango congelado", "horti"], ["Iogurte natural", "lat"], ["Leite", "lat"]], "Bata morango congelado com iogurte e um pouco de leite.", ["refrescante"]],
   ],
   pre: [
     ["p1", "Banana com pasta de amendoim", "🍌", "1 min", [["Banana", "horti"], ["Pasta de amendoim", "merc"]], "Coma 30 a 60 min antes do treino.", ["30–60 min antes"]],
@@ -3021,9 +3079,36 @@ const PRATOS = {
     ["p3", "Iogurte com granola", "🥣", "2 min", [["Iogurte natural", "lat"], ["Granola", "merc"]], "Leve e rápido, 30 a 60 min antes.", ["30–60 min antes"]],
     ["p4", "Vitamina de banana", "🥤", "5 min", [["Banana", "horti"], ["Leite", "lat"], ["Aveia em flocos", "merc"]], "Boa se você não tem fome antes de treinar.", ["fácil de engolir"]],
     ["p5", "Pão com queijo e suco natural", "🧃", "3 min", [["Pão francês ou integral", "pad"], ["Queijo branco", "lat"], ["Laranja", "horti"]], "Carboidrato e um pouco de proteína, 1 h antes.", ["1 h antes"]],
+    ["p6", "Pão de queijo (2 ou 3)", "🧀", "15 min", [["Pão de queijo congelado", "merc"]], "Uns 2 ou 3 pãezinhos, 1 h antes. Dá energia sem pesar.", ["1 h antes"]],
+    ["p7", "Torrada com mel", "🍯", "2 min", [["Torrada integral", "pad"], ["Mel", "merc"]], "Rapidinho: 2 torradas com mel, 30 min antes.", ["30 min antes", "rápido"]],
+    ["p8", "Batata-doce com frango", "🍠", "marmita", [["Batata-doce", "horti"], ["Peito de frango", "carne"]], "Se for uma refeição completa, coma 1h30 a 2 h antes.", ["2 h antes", "refeição"]],
+    ["p9", "Cuscuz com ovo", "🌽", "12 min", [["Flocão de milho", "merc"], ["Ovos", "carne"]], "Porção pequena 1 a 2 h antes.", ["1–2 h antes"]],
+    ["p10", "Açaí pequeno com banana", "🍇", "5 min", [["Polpa de açaí", "merc"], ["Banana", "horti"]], "Um copo pequeno 1 h antes, sem exagerar nos acompanhamentos.", ["1 h antes"]],
+    ["p11", "Fruta com iogurte", "🍎", "2 min", [["Maçã ou pera", "horti"], ["Iogurte natural", "lat"]], "Leve e fácil 30 a 60 min antes.", ["30–60 min antes"]],
+    ["p12", "Biscoito de arroz com pasta de amendoim", "🍘", "1 min", [["Biscoito de arroz", "merc"], ["Pasta de amendoim", "merc"]], "Cabe na bolsa: coma no caminho da academia.", ["na bolsa", "30 min antes"]],
+  ],
+  jantar: [
+    ["j1", "Sopa de legumes com frango", "🍲", "35 min", [["Peito de frango", "carne"], ["Batata", "horti"], ["Cenoura", "horti"], ["Abobrinha", "horti"], ["Chuchu", "horti"]], "Cozinhe frango em cubos com os legumes picados em água temperada até ficarem macios. Rende vários potes.", ["quentinho", "congela bem"]],
+    ["j2", "Omelete com salada", "🍳", "10 min", [["Ovos", "carne"], ["Tomate", "horti"], ["Alface", "horti"], ["Queijo branco", "lat"]], "Omelete de 2 ovos com tomate e queijo. Salada verde do lado.", ["leve", "rápido"]],
+    ["j3", "Wrap de frango", "🌯", "10 min", [["Pão folha (wrap)", "pad"], ["Peito de frango", "carne"], ["Alface", "horti"], ["Tomate", "horti"], ["Requeijão light", "lat"]], "Passe requeijão no wrap, recheie com frango desfiado, alface e tomate e enrole.", ["rápido", "prático"]],
+    ["j4", "Caldo verde de frango", "🥣", "30 min", [["Batata", "horti"], ["Couve", "horti"], ["Peito de frango", "carne"]], "Cozinhe e bata a batata, junte frango desfiado e couve fininha no final.", ["quentinho"]],
+    ["j5", "Crepioca com frango", "🥞", "10 min", [["Ovos", "carne"], ["Goma de tapioca", "merc"], ["Peito de frango", "carne"]], "Crepioca de 1 ovo e 2 colheres de goma recheada com frango desfiado.", ["proteína", "rápido"]],
+    ["j6", "Sobra da marmita", "🍱", "5 min", [], "Aproveite um pote extra do almoço. Zero trabalho e nada se perde.", ["aproveita sobras"]],
+    ["j7", "Peixe grelhado com legumes no vapor", "🐟", "20 min", [["Filé de tilápia", "carne"], ["Brócolis", "horti"], ["Cenoura", "horti"], ["Limão", "horti"]], "Grelhe o peixe com limão e sal. Brócolis e cenoura no vapor.", ["leve"]],
+    ["j8", "Salada completa com ovo e grão-de-bico", "🥗", "10 min", [["Alface", "horti"], ["Tomate", "horti"], ["Ovos", "carne"], ["Grão-de-bico em lata", "merc"]], "Folhas, tomate, ovo cozido e grão-de-bico. Azeite e limão.", ["leve", "sem fogão"]],
+    ["j9", "Misto quente de queijo e tomate", "🥪", "8 min", [["Pão integral", "pad"], ["Queijo muçarela", "lat"], ["Tomate", "horti"]], "Pão com queijo e tomate na frigideira ou sanduicheira.", ["conforto", "rápido"]],
+    ["j10", "Cuscuz com frango desfiado", "🌽", "15 min", [["Flocão de milho", "merc"], ["Peito de frango", "carne"]], "Cuscuz no vapor com frango desfiado refogado por cima.", ["sustenta"]],
+  ],
+  pos: [
+    ["q1", "Frango com arroz e legumes", "🍗", "marmita", [["Peito de frango", "carne"], ["Arroz", "merc"], ["Brócolis", "horti"]], "Refeição completa até 1 h depois do treino.", ["refeição"]],
+    ["q2", "Omelete com pão", "🍳", "10 min", [["Ovos", "carne"], ["Pão integral", "pad"]], "Proteína e carboidrato para recuperar.", ["rápido"]],
+    ["q3", "Iogurte com frutas e granola", "🥣", "3 min", [["Iogurte natural", "lat"], ["Banana", "horti"], ["Granola", "merc"]], "Leve e prático logo depois do treino.", ["sem fogão"]],
+    ["q4", "Vitamina de banana com leite", "🥤", "5 min", [["Banana", "horti"], ["Leite", "lat"]], "Boa se você não tem fome depois de treinar.", ["fácil de engolir"]],
+    ["q5", "Tapioca com frango", "🫓", "10 min", [["Goma de tapioca", "merc"], ["Peito de frango", "carne"]], "Tapioca recheada com frango desfiado.", ["proteína"]],
+    ["q6", "Ovos mexidos com batata-doce", "🍠", "15 min", [["Ovos", "carne"], ["Batata-doce", "horti"]], "Batata-doce cozida com 2 ovos mexidos.", ["sustenta"]],
   ],
 };
-const CD_REFS = [["cafe", "Café da manhã", "☀️"], ["almoco", "Almoço", "🍱"], ["lanche", "Petisquinho da tarde", "🍓"], ["pre", "Antes da academia", "💪"]];
+const CD_REFS = [["cafe", "Café da manhã", "☀️"], ["almoco", "Almoço", "🍱"], ["lanche", "Petisquinho da tarde", "🍓"], ["jantar", "Jantar", "🌙"], ["pre", "Antes da academia", "💪"]];
 const BASICOS = [["Arroz", "merc"], ["Feijão", "merc"], ["Azeite", "merc"], ["Alho e cebola", "horti"], ["Sal e temperos", "merc"], ["Água / garrafinha", "merc"]];
 const prato = (ref, id) => (PRATOS[ref] || []).find(p => p[0] === id) || null;
 const DIAS_C = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
@@ -3033,14 +3118,14 @@ const isoDaSemana = i => somaDias(hoje(), i - diaSemana(hoje()));
 const diaDeTreino = iso => { const m = (cardapio().treinoDias || {})[diaSemana(iso)]; if (m != null) return !!m; try { return !!planoPara(iso); } catch { return false; } };
 function semanaPadrao() {
   const sem = {}, emb = a => a.slice().sort(() => Math.random() - .5);
-  const c = emb(PRATOS.cafe), a = emb(PRATOS.almoco), l = emb(PRATOS.lanche), p = emb(PRATOS.pre);
-  for (let i = 0; i < 7; i++) sem[i] = { cafe: c[i % c.length][0], almoco: a[Math.floor(i / 2) % 4][0], lanche: l[i % l.length][0], pre: p[i % p.length][0] }; // almoço repete em dupla: rende marmita
+  const c = emb(PRATOS.cafe), a = emb(PRATOS.almoco), l = emb(PRATOS.lanche), p = emb(PRATOS.pre), j = emb(PRATOS.jantar);
+  for (let i = 0; i < 7; i++) sem[i] = { cafe: c[i % c.length][0], almoco: a[Math.floor(i / 2) % 4][0], lanche: l[i % l.length][0], jantar: j[i % j.length][0], pre: p[i % p.length][0] }; // almoço repete em dupla: rende marmita
   return sem;
 }
 async function salvarCardapio(patch) { const c = { ...cardapio(), ...patch }; D.prefs = { ...D.prefs, cardapio: c }; await salvarPrefs({ cardapio: c }); render(); }
 const semanaC = () => cardapio().semana || null;
 // metas do dia
-const METAS_A = [["cafe", "Tomei café", "☀️"], ["almoco", "Almocei", "🍱"], ["lanche", "Fiz o lanchinho", "🍓"], ["pre", "Comi antes do treino", "💪"]];
+const METAS_A = [["cafe", "Tomei café", "☀️"], ["almoco", "Almocei", "🍱"], ["lanche", "Fiz o lanchinho", "🍓"], ["jantar", "Jantei", "🌙"], ["pre", "Comi antes do treino", "💪"]];
 const metasDia = iso => ((cardapio().metas || {})[iso]) || {};
 async function marcarMeta(k) {
   const iso = hoje(), m = { ...(cardapio().metas || {}) }; const d = { ...(m[iso] || {}) }; d[k] = d[k] ? 0 : 1; m[iso] = d;
@@ -3059,16 +3144,16 @@ function cardMetas() {
   const sem = [...Array(7)].map((_, i) => isoDaSemana(i)).filter(x => x <= hoje());
   const conta = k => sem.filter(x => metasDia(x)[k]).length;
   const diasTreino = sem.filter(diaDeTreino).length;
-  const cores = { cafe: "#e6b84a", almoco: "#8fb39a", lanche: "#e8a8b6", pre: "#6b3a5e" };
+  const cores = { cafe: "#e6b84a", almoco: "#8fb39a", lanche: "#e8a8b6", jantar: "#8fa9cf", pre: "#6b3a5e" };
   let seq = 0, d = hoje(); if (!metasDia(d).cafe) d = somaDias(d, -1); // hoje ainda dá tempo de marcar
   while (metasDia(d).cafe && seq < 60) { seq++; d = somaDias(d, -1); }
   return `<div class="card cd-metas"><div class="ch"><h3>Metas de hoje</h3>${seq > 1 ? `<span class="tag lil">🔥 ${seq} dias sem pular o café</span>` : ""}</div>
     <div class="cd-chips">${lista.map(([k, n, e]) => `<button class="cd-chip ${md[k] ? "on" : ""}" data-act="cdMeta" data-v="${k}"><span>${md[k] ? "✓" : e}</span>${n}</button>`).join("")}</div>
-    <div class="cd-aneis">${anel(conta("cafe") / Math.max(1, sem.length), cores.cafe, `${conta("cafe")}/${sem.length}`, "cafés")}${anel(conta("almoco") / Math.max(1, sem.length), cores.almoco, `${conta("almoco")}/${sem.length}`, "almoços")}${anel(conta("lanche") / Math.max(1, sem.length), cores.lanche, `${conta("lanche")}/${sem.length}`, "lanchinhos")}${diasTreino ? anel(conta("pre") / diasTreino, cores.pre, `${conta("pre")}/${diasTreino}`, "pré-treinos") : ""}</div>
+    <div class="cd-aneis">${anel(conta("cafe") / Math.max(1, sem.length), cores.cafe, `${conta("cafe")}/${sem.length}`, "cafés")}${anel(conta("almoco") / Math.max(1, sem.length), cores.almoco, `${conta("almoco")}/${sem.length}`, "almoços")}${anel(conta("lanche") / Math.max(1, sem.length), cores.lanche, `${conta("lanche")}/${sem.length}`, "lanchinhos")}${anel(conta("jantar") / Math.max(1, sem.length), cores.jantar, `${conta("jantar")}/${sem.length}`, "jantares")}${diasTreino ? anel(conta("pre") / diasTreino, cores.pre, `${conta("pre")}/${diasTreino}`, "pré-treinos") : ""}</div>
     <p class="hint" style="margin:10px 0 0">Na semana até hoje. Toque nas metas quando fizer cada refeição.</p></div>`;
 }
 function cardPrato(ref, id, dia, rotulo) {
-  const p = prato(ref, id); if (!p) return "";
+  const p = prato(ref, id); if (!p) return `<button class="cd-prato cd-falta" data-act="cdTrocar" data-dia="${dia}" data-ref="${ref}">+ Escolher ${rotulo.replace(/^\S+\s/, "").toLowerCase()}</button>`;
   const [pid, nome, emo, tempo, ing, modo, tags] = p; const aberto = S.cdAberto === `${dia}-${ref}`;
   return `<div class="cd-prato ${ref}"><button class="cd-topo" data-act="cdAbrir" data-v="${dia}-${ref}"><span class="cd-emo">${emo}</span><span class="cd-txt"><small>${rotulo}</small><b>${esc(nome)}</b><span class="cd-tags"><i>⏱ ${tempo}</i>${tags.map(t => `<i>${t}</i>`).join("")}</span></span><span class="cd-seta">${aberto ? "−" : "+"}</span></button>
     ${aberto ? `<div class="cd-det"><div><b>Você vai precisar</b><ul>${ing.map(([n]) => `<li>${esc(n)}</li>`).join("")}</ul></div><div><b>Como fazer</b><p>${esc(modo)}</p></div>
@@ -3084,6 +3169,7 @@ function vistaSemana() {
       ${treino ? `<div class="cd-aviso">💪 <b>Dia de treino.</b> Coma o lanchinho “Antes da academia” 30 a 60 min antes. Nada de treinar de estômago vazio.</div>` : ""}
       ${cardPrato("almoco", d.almoco, dia, "🍱 Almoço · marmita")}
       ${cardPrato("lanche", d.lanche, dia, "🍓 Petisquinho da tarde")}
+      ${cardPrato("jantar", d.jantar, dia, "🌙 Jantar")}
       ${treino ? cardPrato("pre", d.pre, dia, "💪 Antes da academia") : ""}</div>
     <label class="chk cd-treino"><input type="checkbox" data-chg="cdTreinoDia" data-v="${dia}" ${treino ? "checked" : ""}> 💪 Vou treinar na ${["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"][dia]}</label>
     <div class="actions" style="justify-content:flex-start"><button class="btn ghost sm" data-act="cdMontar">🎲 Sortear outra semana</button></div>`;
@@ -3099,7 +3185,9 @@ function vistaPre() {
       <li>Converse com seu médico ou nutricionista sobre sua pressão: eles podem ajustar coisas como sal e líquidos para o seu caso.</li>
     </ul></div>
     <h3 class="cd-sub">Boas opções para antes do treino</h3>
-    <div class="cd-grade">${PRATOS.pre.map(([id, n, e, t, , modo, tags]) => `<div class="cd-mini"><span class="cd-emo">${e}</span><b>${esc(n)}</b><small>${esc(modo)}</small><span class="cd-tags">${tags.map(x => `<i>${x}</i>`).join("")}</span></div>`).join("")}</div>`;
+    <div class="cd-grade">${PRATOS.pre.map(([id, n, e, t, , modo, tags]) => `<div class="cd-mini"><span class="cd-emo">${e}</span><b>${esc(n)}</b><small>${esc(modo)}</small><span class="cd-tags">${tags.map(x => `<i>${x}</i>`).join("")}</span></div>`).join("")}</div>
+    <h3 class="cd-sub">Depois do treino</h3><p class="hint" style="margin:-4px 0 10px">Até 1 h depois: proteína com um pouco de carboidrato ajuda a recuperar e evita aquela fraqueza.</p>
+    <div class="cd-grade">${PRATOS.pos.map(([id, n, e, t, , modo, tags]) => `<div class="cd-mini"><span class="cd-emo">${e}</span><b>${esc(n)}</b><small>${esc(modo)}</small><span class="cd-tags">${tags.map(x => `<i>${x}</i>`).join("")}</span></div>`).join("")}</div>`;
 }
 function vistaMarmitas() {
   const sem = semanaC(); if (!sem) return `<div class="card cd-vazio"><div class="cd-big">🍱</div><h3>Monte a semana primeiro</h3><p>As marmitas saem dos almoços do seu cardápio.</p><button class="btn" data-act="cdMontar">Montar minha semana</button></div>`;
@@ -3157,6 +3245,187 @@ Object.assign(ACT, {
 });
 Object.assign(CHG, { cdTreinoDia: el => { const t = { ...(cardapio().treinoDias || {}) }; t[el.dataset.v] = el.checked ? 1 : 0; salvarCardapio({ treinoDias: t }); }, cdCompra: el => { const c = { ...(cardapio().compras || {}) }; if (el.checked) c[el.dataset.v] = 1; else delete c[el.dataset.v]; salvarCardapio({ compras: c }); } });
 document.addEventListener("submit", e => { if (e.target.dataset && e.target.dataset.form === "cdExtra") { e.preventDefault(); const n = val("cdExtraTxt").trim(); if (!n) return; const ex = [...new Set([...(cardapio().extras || []), n])]; salvarCardapio({ extras: ex }); } });
+
+// =================== INÍCIO DO DIA: acompanhamento matinal, saúde, alimentação, água, pendências e lembretes ===================
+const LS = { get(k, d) { try { const v = localStorage.getItem(k + "_" + (S.uid || "")); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem(k + "_" + (S.uid || ""), JSON.stringify(v)); } catch {} } };
+const _addAguaOrig = addAgua;
+addAgua = function (ml) { _addAguaOrig(ml); if (ml > 0 && !S.saudeDia) LS.set("emdia_ultAgua", Date.now()); };
+const matinal = iso => ((D.prefs.matinal || {})[iso]) || {};
+async function salvarMatinal(patch) {
+  const iso = hoje(), m = { ...(D.prefs.matinal || {}) }; m[iso] = { ...(m[iso] || {}), ...patch };
+  const corte = somaDias(iso, -60); for (const k of Object.keys(m)) if (k < corte) delete m[k];
+  D.prefs = { ...D.prefs, matinal: m }; await salvarPrefs({ matinal: m }); render();
+}
+const HUMOR = [["😴", "Cansada"], ["😕", "Meh"], ["🙂", "Ok"], ["😊", "Bem"], ["🤩", "Ótima"]];
+const lembCfg = () => ({ agua: true, refeicoes: true, treino: true, horaTreino: "18:00", ...(D.prefs.lembretes || {}) });
+
+function cardMatinal() {
+  const m = matinal(hoje()), h = new Date().getHours(), md = metasDia(hoje());
+  const itens = [["acordouAgua", "💧", "Copo d'água ao acordar"], ["cafe", "☀️", "Tomei café da manhã"], ["alongou", "🧘", "Alonguei 5 minutinhos"]];
+  const feitos = itens.filter(([k]) => k === "cafe" ? md.cafe : m[k]).length;
+  return `<div class="card dia-matinal"><div class="ch"><h3>${h < 12 ? "Bom dia ☀️" : "Seu começo de dia"}</h3><span class="tag lil">${feitos}/${itens.length}</span></div>
+    <p class="dia-perg">Como você acordou hoje?</p>
+    <div class="dia-humor">${HUMOR.map(([e, n], i) => `<button class="${m.humor === i + 1 ? "on" : ""}" data-act="diaHumor" data-v="${i + 1}" title="${n}"><span>${e}</span><small>${n}</small></button>`).join("")}</div>
+    <div class="dia-checks">${itens.map(([k, e, n]) => { const ok = k === "cafe" ? md.cafe : m[k]; return `<button class="cd-chip ${ok ? "on" : ""}" data-act="diaCheck" data-v="${k}"><span>${ok ? "✓" : e}</span>${n}</button>`; }).join("")}</div>
+    <label class="f dia-foco">Meu foco de hoje<input type="text" id="diaFoco" maxlength="80" placeholder="Ex.: beber 2 L de água e treinar perna" value="${esc(m.foco || "")}"></label></div>`;
+}
+function cardAgua() {
+  const ag = aguaDia(hoje()), meta = metaAgua(), pct = Math.min(1, ag / meta);
+  const r = 34, c = 2 * Math.PI * r;
+  return `<div class="card dia-agua"><div class="ch"><h3>Água</h3><button class="btn ghost sm" data-act="ir" data-v="saude" data-s="hoje">Abrir</button></div>
+    <div class="row" style="align-items:center;gap:16px"><div class="dia-gota"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="${r}" fill="none" stroke="#e2eef5" stroke-width="9"/><circle cx="40" cy="40" r="${r}" fill="none" stroke="#7fb0cf" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(c * pct).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 40 40)"/></svg><b>${Math.round(pct * 100)}%</b></div>
+      <div class="grow"><div class="big" style="font-size:24px">${fmtMl(ag)}</div><p class="hint" style="margin:0 0 8px">de ${fmtMl(meta)} hoje</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sec sm" data-act="aguaInicio" data-v="200">+ 200 ml</button><button class="btn sec sm" data-act="aguaInicio" data-v="300">+ 300 ml</button><button class="btn sec sm" data-act="aguaInicio" data-v="500">+ 500 ml</button></div></div></div></div>`;
+}
+function cardAlimentacao() {
+  const sem = semanaC(), d = sem ? sem[diaSemana(hoje())] || {} : null, md = metasDia(hoje()), treino = diaDeTreino(hoje());
+  if (!d) return `<div class="card dia-alim"><div class="ch"><h3>Alimentação de hoje</h3></div><p class="hint">Monte seu cardápio da semana e as refeições de hoje aparecem aqui.</p><button class="btn sm" data-act="diaIrCardapio">Montar meu cardápio</button></div>`;
+  const linhas = CD_REFS.filter(([r]) => r !== "pre" || treino).map(([r, n, e]) => { const p = prato(r, d[r]); return `<div class="li dia-ref ${md[r] ? "ok" : ""}"><button class="dia-ok" data-act="cdMeta" data-v="${r}" aria-label="Marcar">${md[r] ? "✓" : e}</button><div class="grow"><div class="s">${n}</div><div class="t">${p ? esc(p[1]) : "—"}</div></div></div>`; }).join("");
+  return `<div class="card dia-alim"><div class="ch"><h3>Alimentação de hoje</h3><button class="btn ghost sm" data-act="diaIrCardapio">Cardápio</button></div>${linhas}
+    <div class="li"><div class="grow"><div class="s">${Math.round(kcalDia(hoje()))} kcal registradas · ${(diaS(hoje()).itens || []).length} alimento(s)</div></div><button class="btn ghost sm" data-act="novaComida">${ic("plus")}Registrar</button></div></div>`;
+}
+function cardTreinoSaude() {
+  const t = treinoDoDia(), ci = (D.ciclos || []).length ? resumoCiclo(cicloInfo()) : "";
+  let tr;
+  if (t.livre) tr = `<div class="t">${esc(infoPlano(t.livre).longo)}</div><div class="s">${t.livre === "descanso" ? "Dia de descanso" : "Planejado para hoje"}</div>`;
+  else if (t.ficha) tr = `<div class="t">Ficha ${esc(t.ficha.nome)}${t.ficha.foco ? " · " + esc(t.ficha.foco) : ""}</div><div class="prog plum" style="margin-top:6px"><i style="width:${t.pct}%"></i></div><div class="s">${t.feitos} de ${t.total} exercícios</div>`;
+  else tr = `<div class="s">Cadastre suas fichas para ver o treino do dia.</div>`;
+  const treinoHoje = diaDeTreino(hoje()), md = metasDia(hoje());
+  return `<div class="card dia-saude"><div class="ch"><h3>Treino e saúde</h3><button class="btn ghost sm" data-act="ir" data-v="treinos" data-s="dia">Treinar</button></div>
+    <div class="li"><span class="dia-ic">💪</span><div class="grow">${tr}</div></div>
+    ${treinoHoje ? `<div class="li ${md.pre ? "ok" : ""}"><span class="dia-ic">🍌</span><div class="grow"><div class="t">${md.pre ? "Comeu antes do treino ✓" : "Coma algo 30–60 min antes do treino"}</div><div class="s">Treino às ${esc(lembCfg().horaTreino)} · nada de treinar em jejum</div></div>${md.pre ? "" : `<button class="btn sec sm" data-act="cdMeta" data-v="pre">Comi</button>`}</div>` : ""}
+    ${ci ? `<div class="li"><span class="dia-ic">🌸</span><div class="grow"><div class="s" style="color:var(--ink)">${ci}</div></div></div>` : ""}
+    <div class="li"><span class="dia-ic">🩹</span><div class="grow"><div class="s">Sentindo alguma dor?</div></div><button class="btn ghost sm" data-act="novaDor">Registrar</button></div></div>`;
+}
+function cardPendHoje() {
+  const abertas = D.pend.filter(p => p.status !== "resolvido");
+  const hojeL = abertas.filter(p => (p.prazo && p.prazo <= hoje()) || (p.lembrete && p.lembrete <= hoje()));
+  const imp = pendImportantes().filter(p => !hojeL.includes(p)).slice(0, 4);
+  const L = [...hojeL, ...imp].slice(0, 6);
+  return `<div class="card dia-pend"><div class="ch"><h3>Pendências</h3><button class="btn ghost sm" data-act="diaPendCal">Calendário</button></div>
+    ${L.length ? L.map(p => `<div class="li"><button class="dia-ok" data-act="movPend" data-id="${esc(p.id)}" data-v="resolvido" aria-label="Resolver">○</button><div class="grow" style="cursor:pointer" data-act="editPend" data-id="${esc(p.id)}"><div class="t">${esc(p.titulo)}</div><div class="s">${p.prazo ? (p.prazo < hoje() ? `<b style="color:var(--bad)">atrasada · ${fmtDC(p.prazo)}</b>` : p.prazo === hoje() ? "para hoje" : "prazo " + fmtDC(p.prazo)) : labelStatus(p.status)}</div></div><span class="dot" style="background:${corPrio(p.prio)}"></span></div>`).join("") : `<p class="hint">Nada urgente por aqui. ✿</p>`}
+    <div class="actions" style="justify-content:flex-start;margin-top:8px"><button class="btn sec sm" data-act="novaPend">${ic("plus")}Nova pendência</button></div></div>`;
+}
+function cardLembretes() {
+  const l = lembCfg(), notif = "Notification" in window ? Notification.permission : "indisponivel";
+  return `<div class="card dia-lemb"><div class="ch"><h3>Lembretes</h3></div>
+    <p class="hint" style="margin:0 0 8px">Avisos aparecem na tela enquanto o app está aberto.</p>
+    <label class="chk"><input type="checkbox" data-chg="lembTog" data-k="agua" ${l.agua ? "checked" : ""}> 💧 Beber água</label>
+    <label class="chk"><input type="checkbox" data-chg="lembTog" data-k="refeicoes" ${l.refeicoes ? "checked" : ""}> 🍽️ Hora de comer</label>
+    <label class="chk"><input type="checkbox" data-chg="lembTog" data-k="treino" ${l.treino ? "checked" : ""}> 💪 Treino e pré-treino</label>
+    <label class="f" style="margin-top:8px">Horário do treino<input type="time" data-chg="lembHora" value="${esc(l.horaTreino)}"></label>
+    ${notif === "default" ? `<button class="btn ghost sm" data-act="lembNotif" style="margin-top:10px">Avisar também com notificação</button>` : notif === "granted" ? `<p class="hint" style="margin:8px 0 0">Notificações ligadas ✓</p>` : ""}</div>`;
+}
+VIEWS.inicio = () => {
+  const h = new Date().getHours(); const saud = (h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite") + (nomeUsuaria() ? ", " + nomeUsuaria() : "");
+  const dataLonga = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+  const av = typeof avatarSaud === "function" ? avatarSaud() : "";
+  return ph(`${av}${saud}.`, dataLonga.charAt(0).toUpperCase() + dataLonga.slice(1), "", true) + `
+  <div class="grid g2 dia-grade">${cardMatinal()}${cardAgua()}${cardAlimentacao()}${cardTreinoSaude()}${cardPendHoje()}${cardLembretes()}</div>
+  <div class="card"><h3 style="margin-bottom:12px">Acesso rápido</h3><div class="quick">
+    <button data-act="diaIrCardapio">${ic("drop")}Cardápio</button>
+    <button data-act="ir" data-v="treinos" data-s="dia">${ic("dumbbell")}Treinar</button>
+    <button data-act="novaPend">${ic("list")}Nova pendência</button>
+    <button data-act="ir" data-v="saude" data-s="hoje">${ic("drop")}Água e alimentação</button>
+    <button data-act="novaDor">${ic("plus")}Registrar dor</button>
+    <button data-act="ir" data-v="proj">${ic("plane")}Planos</button>
+  </div></div>`;
+};
+
+// ---------- pendências com calendário ----------
+const _pendOrig = VIEWS.pend;
+function calendarioPend() {
+  const base = S.pendMes || hoje().slice(0, 7); const [y, m] = base.split("-").map(Number);
+  const first = new Date(y, m - 1, 1), off = (first.getDay() + 6) % 7, dias = new Date(y, m, 0).getDate();
+  const porDia = {}; D.pend.forEach(p => { const d = p.prazo || p.lembrete; if (d && d.slice(0, 7) === base) (porDia[d] = porDia[d] || []).push(p); });
+  const sel = S.pendDia || hoje();
+  let cel = ""; for (let i = 0; i < off; i++) cel += `<div></div>`;
+  for (let d = 1; d <= dias; d++) {
+    const iso = `${base}-${String(d).padStart(2, "0")}`, L = porDia[iso] || [];
+    const abertas = L.filter(p => p.status !== "resolvido");
+    cel += `<button class="pc-dia ${iso === hoje() ? "hoje" : ""} ${iso === sel ? "on" : ""} ${abertas.some(p => iso < hoje()) ? "atras" : ""}" data-act="pendDia" data-v="${iso}"><b>${d}</b><span>${L.slice(0, 3).map(p => `<i style="background:${p.status === "resolvido" ? "var(--line)" : corPrio(p.prio)}"></i>`).join("")}</span></button>`;
+  }
+  const doDia = D.pend.filter(p => p.prazo === sel || p.lembrete === sel);
+  const nomeMes = first.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+  return `<div class="grid g2 pc-grade"><div class="card"><div class="ch"><button class="btn ghost sm" data-act="pendMes" data-v="-1">‹</button><h3 style="text-transform:capitalize">${nomeMes}</h3><button class="btn ghost sm" data-act="pendMes" data-v="1">›</button></div>
+      <div class="pc-sem">${["S", "T", "Q", "Q", "S", "S", "D"].map(x => `<span>${x}</span>`).join("")}</div><div class="pc-mes">${cel}</div>
+      <p class="hint" style="margin:10px 0 0">Toque num dia para ver ou marcar pendências nele.</p></div>
+    <div class="card"><div class="ch"><h3>${new Date(sel + "T12:00").toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })}</h3></div>
+      ${doDia.length ? doDia.map(p => `<div class="li" style="cursor:pointer" data-act="editPend" data-id="${esc(p.id)}"><span class="dot" style="background:${corPrio(p.prio)}"></span><div class="grow"><div class="t" style="${p.status === "resolvido" ? "text-decoration:line-through;color:var(--muted)" : ""}">${esc(p.titulo)}</div><div class="s">${p.prazo === sel ? "prazo" : "lembrete"} · ${labelStatus(p.status)}</div></div></div>`).join("") : `<p class="hint">Nada marcado neste dia.</p>`}
+      <div class="actions" style="justify-content:flex-start"><button class="btn sm" data-act="pendNovaDia" data-v="${sel}">${ic("plus")}Marcar pendência neste dia</button></div></div></div>`;
+}
+VIEWS.pend = () => {
+  const html = _pendOrig(); const cal = S.pendVista === "cal";
+  const tog = `<div class="cd-abas"><button class="${cal ? "" : "on"}" data-act="pendVista" data-v="quadro">🗂️ Quadro</button><button class="${cal ? "on" : ""}" data-act="pendVista" data-v="cal">📅 Calendário</button></div>`;
+  const i = html.indexOf('<div class="board">'); if (i < 0) return html;
+  return html.slice(0, i) + tog + (cal ? calendarioPend() : html.slice(i));
+};
+
+// ---------- lembretes (pop-up na tela) ----------
+const hm = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+const minDe = s => { const [a, b] = String(s || "18:00").split(":").map(Number); return a * 60 + (b || 0); };
+function lembretesDevidos() {
+  const l = lembCfg(), agora = hm(), md = metasDia(hoje()), L = [];
+  if (l.refeicoes) {
+    if (agora >= 7 * 60 + 30 && agora < 10 * 60 + 30 && !md.cafe) L.push({ id: "cafe", e: "☀️", t: "Já tomou café da manhã?", d: "Comer cedo ajuda a não passar mal ao longo do dia.", a: [["Tomei ✓", "cdMeta", "cafe"], ["Ver sugestão", "diaIrCardapio", ""]] });
+    if (agora >= 12 * 60 && agora < 14 * 60 + 30 && !md.almoco) L.push({ id: "almoco", e: "🍱", t: "Hora do almoço", d: "Esquenta a marmita! Refeição de verdade é o que segura a tarde.", a: [["Almocei ✓", "cdMeta", "almoco"], ["Ver cardápio", "diaIrCardapio", ""]] });
+    if (agora >= 15 * 60 + 30 && agora < 17 * 60 + 30 && !md.lanche) L.push({ id: "lanche", e: "🍓", t: "Petisquinho da tarde", d: "Um lanchinho agora evita a fome de leão no jantar.", a: [["Comi ✓", "cdMeta", "lanche"], ["Ideias", "diaIrCardapio", ""]] });
+    if (agora >= 19 * 60 + 30 && agora < 21 * 60 + 30 && !md.jantar) L.push({ id: "jantar", e: "🌙", t: "E o jantar?", d: "Algo leve já vale: uma sopa, omelete ou a sobra da marmita.", a: [["Jantei ✓", "cdMeta", "jantar"], ["Ideias", "diaIrCardapio", ""]] });
+  }
+  if (l.treino && diaDeTreino(hoje())) {
+    const ht = minDe(l.horaTreino);
+    if (agora >= ht - 90 && agora < ht - 15 && !md.pre) L.push({ id: "pre", e: "🍌", t: "Treino às " + l.horaTreino + ": coma algo agora", d: "Com pressão baixa, nada de treinar em jejum. Uma banana com pasta de amendoim já resolve.", a: [["Comi ✓", "cdMeta", "pre"], ["Opções", "diaIrPre", ""]] });
+    if (agora >= ht - 10 && agora < ht + 30) L.push({ id: "treino", e: "💪", t: "Hora do treino!", d: "Leve a garrafinha de água. Bora!", a: [["Abrir treino", "diaIrTreino", ""]] });
+  }
+  if (l.agua && agora >= 8 * 60 && agora < 21 * 60 + 30) {
+    const ult = LS.get("emdia_ultAgua", 0), meta = metaAgua(), ag = aguaDia(hoje());
+    const esperado = meta * Math.min(1, (agora - 8 * 60) / (13 * 60));
+    if (Date.now() - ult > 100 * 60000 && ag < esperado && ag < meta) L.push({ id: "agua-" + Math.floor(agora / 120), e: "💧", t: "Hora de beber água", d: `Você está em ${fmtMl(ag)} de ${fmtMl(meta)}. Um copo agora?`, a: [["+ 200 ml", "lembAgua", "200"], ["+ 300 ml", "lembAgua", "300"]] });
+  }
+  return L;
+}
+function checarLembretes() {
+  if (!S.base || !READY.has("prefs") || S.tutAberto || document.getElementById("lembPop")) return;
+  const vistos = LS.get("emdia_lembVistos", {}), dia = hoje();
+  if (vistos.dia !== dia) { vistos.dia = dia; vistos.ids = {}; }
+  const adiados = LS.get("emdia_lembAdiados", {});
+  const l = lembretesDevidos().find(x => !vistos.ids[x.id] && !(adiados[x.id] > Date.now()));
+  if (!l) return;
+  vistos.ids[l.id] = 1; LS.set("emdia_lembVistos", vistos);
+  mostrarLembrete(l);
+  if (document.hidden && "Notification" in window && Notification.permission === "granted") { try { new Notification("em dia. " + l.e, { body: l.t, icon: "icon-192.png", tag: l.id }); } catch {} }
+}
+function mostrarLembrete(l) {
+  const el = document.createElement("div"); el.id = "lembPop"; el.dataset.id = l.id;
+  el.innerHTML = `<div class="lp-emo">${l.e}</div><div class="lp-txt"><b>${esc(l.t)}</b><p>${esc(l.d)}</p><div class="lp-acoes">${l.a.map(([n, act, v]) => `<button class="btn sm" data-act="${act}" data-v="${esc(v)}" data-lemb="1">${n}</button>`).join("")}<button class="btn ghost sm" data-act="lembAdiar" data-lemb="1">Daqui a pouco</button></div></div><button class="lp-x" data-act="lembFechar" aria-label="Fechar">×</button>`;
+  document.body.appendChild(el); requestAnimationFrame(() => el.classList.add("show"));
+}
+function fecharLembrete() { const el = document.getElementById("lembPop"); if (el) { el.classList.remove("show"); setTimeout(() => el.remove(), 300); } }
+document.addEventListener("click", e => { const b = e.target.closest("[data-lemb]"); if (b && b.dataset.act !== "lembAdiar") setTimeout(fecharLembrete, 50); }, true);
+setInterval(checarLembretes, 60000); setTimeout(checarLembretes, 8000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(checarLembretes, 1500); });
+
+Object.assign(ACT, {
+  diaHumor: el => salvarMatinal({ humor: +el.dataset.v }),
+  diaCheck: el => { const k = el.dataset.v; if (k === "cafe") return marcarMeta("cafe"); salvarMatinal({ [k]: matinal(hoje())[k] ? 0 : 1 }); },
+  diaIrCardapio: () => { fecharLembrete(); S.tela = "saude"; S.sub.saude = "cardapio"; S.cdAba = "semana"; S.cdDia = null; render(); window.scrollTo(0, 0); },
+  diaIrPre: () => { fecharLembrete(); S.tela = "saude"; S.sub.saude = "cardapio"; S.cdAba = "pre"; render(); window.scrollTo(0, 0); },
+  diaIrTreino: () => { fecharLembrete(); S.tela = "treinos"; S.sub.treinos = "dia"; render(); window.scrollTo(0, 0); },
+  diaPendCal: () => { S.tela = "pend"; S.pendVista = "cal"; render(); window.scrollTo(0, 0); },
+  pendVista: el => { S.pendVista = el.dataset.v; render(); },
+  pendMes: el => { const [y, m] = (S.pendMes || hoje().slice(0, 7)).split("-").map(Number); const d = new Date(y, m - 1 + +el.dataset.v, 1); S.pendMes = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; render(); },
+  pendDia: el => { S.pendDia = el.dataset.v; render(); },
+  pendNovaDia: el => { modalPend(); const i = $("#pPrazo"); if (i) i.value = el.dataset.v; },
+  lembAgua: el => { addAgua(+el.dataset.v); toast("Isso! 💧"); },
+  lembAdiar: () => { const el = document.getElementById("lembPop"); if (el) { const a = LS.get("emdia_lembAdiados", {}); a[el.dataset.id] = Date.now() + 30 * 60000; LS.set("emdia_lembAdiados", a); const v = LS.get("emdia_lembVistos", {}); if (v.ids) delete v.ids[el.dataset.id]; LS.set("emdia_lembVistos", v); } fecharLembrete(); },
+  lembFechar: () => fecharLembrete(),
+  lembNotif: async () => { try { await Notification.requestPermission(); } catch {} render(); },
+});
+Object.assign(CHG, {
+  lembTog: el => { const l = { ...lembCfg(), [el.dataset.k]: el.checked }; D.prefs = { ...D.prefs, lembretes: l }; salvarPrefs({ lembretes: l }); },
+  lembHora: el => { if (!el.value) return; const l = { ...lembCfg(), horaTreino: el.value }; D.prefs = { ...D.prefs, lembretes: l }; salvarPrefs({ lembretes: l }); render(); },
+});
+document.addEventListener("change", e => { if (e.target.id === "diaFoco") salvarMatinal({ foco: e.target.value.trim() }); });
 
 init();
 </script>
