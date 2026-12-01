@@ -359,6 +359,57 @@ input[type=range]{width:100%}
 .lupa{animation:lupa 3.2s ease-in-out infinite} @keyframes lupa{0%,100%{transform:rotate(0)}50%{transform:rotate(-10deg) translate(-3px,2px)}}
 @media (prefers-reduced-motion:reduce){.lupa,.ia-pensando span{animation:none}}
 @media (max-width:860px){ .ia-form{bottom:calc(76px + env(safe-area-inset-bottom))} .ia-q{max-width:90%} .ia-r{padding:12px 14px} }
+
+/* cardápio */
+.cd-abas{display:flex;gap:8px;overflow-x:auto;margin:-4px 0 16px;padding-bottom:2px}
+.cd-abas button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font:inherit;font-size:14px;color:var(--plum-2);cursor:pointer}
+.cd-abas button.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.cd-vazio{text-align:center;padding:28px 20px} .cd-vazio p{color:var(--muted);max-width:460px;margin:6px auto 16px}
+.cd-big{font-size:46px;line-height:1;margin-bottom:8px}
+.cd-metas .cd-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.cd-chip{display:inline-flex;align-items:center;gap:8px;border:1.5px dashed var(--lilac);background:var(--card);border-radius:14px;padding:10px 14px;font:inherit;font-size:14.5px;color:var(--plum-2);cursor:pointer;transition:transform .15s}
+.cd-chip span{font-size:17px} .cd-chip:active{transform:scale(.96)}
+.cd-chip.on{background:var(--plum);border:1.5px solid var(--plum);color:#fff}
+.cd-aneis{display:flex;gap:14px;flex-wrap:wrap}
+.cd-anel{position:relative;width:74px;text-align:center} .cd-anel svg{width:64px;height:64px;display:block;margin:0 auto}
+.cd-anel b{position:absolute;top:21px;left:0;right:0;font-size:13px;color:var(--plum)} .cd-anel span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.cd-dias{display:flex;gap:6px;overflow-x:auto;margin:16px 0 12px;padding-bottom:2px}
+.cd-dia{flex:1 0 46px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px 4px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--plum-2);position:relative}
+.cd-dia span{font-size:12px;color:var(--muted)} .cd-dia b{font-size:17px} .cd-dia em{font-style:normal;font-size:11px;position:absolute;top:2px;right:4px}
+.cd-dia.hoje{border-color:var(--lilac)} .cd-dia.on{background:var(--plum);border-color:var(--plum);color:#fff} .cd-dia.on span{color:#f1e6f6}
+.cd-lista{display:flex;flex-direction:column;gap:10px}
+.cd-prato{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.cd-prato.pre{border-color:var(--lilac);background:linear-gradient(120deg,var(--card),var(--lilac-2))}
+.cd-topo{display:flex;gap:12px;align-items:center;width:100%;border:0;background:transparent;padding:12px 14px;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+.cd-emo{font-size:30px;width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;background:var(--beige-2);border-radius:14px}
+.cd-txt{flex:1;min-width:0} .cd-txt small{display:block;font-size:12px;color:var(--muted)} .cd-txt b{display:block;font-size:15.5px;color:var(--plum);margin:1px 0 4px}
+.cd-tags{display:flex;flex-wrap:wrap;gap:4px} .cd-tags i{font-style:normal;font-size:11.5px;background:var(--beige-2);color:var(--plum-2);border-radius:99px;padding:2px 8px}
+.cd-seta{font-size:22px;color:var(--muted);width:22px;text-align:center}
+.cd-det{padding:0 16px 14px 74px;display:grid;gap:10px;font-size:14.5px} .cd-det ul{margin:4px 0 0;padding-left:18px} .cd-det p{margin:4px 0 0} .cd-det b{color:var(--plum);font-size:13px}
+.cd-acoes{display:flex;gap:6px;flex-wrap:wrap}
+.cd-aviso{background:var(--rose-2);border-radius:14px;padding:10px 14px;font-size:14px;color:var(--plum)}
+.cd-pre h3,.cd-sub{font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--plum);margin:0 0 8px}
+.cd-sub{margin:20px 0 10px}
+.cd-dicas{margin:0;padding-left:18px;display:grid;gap:8px;font-size:14.5px}
+.cd-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.cd-mini{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px} .cd-mini b{color:var(--plum)} .cd-mini small{font-size:13px;color:var(--ink)} .cd-mini .cd-emo{width:44px;height:44px;font-size:26px}
+.cd-mini.marm .tag{align-self:flex-start} .cd-mini.feita{opacity:.7;background:var(--beige-2)} .cd-mini .btn{align-self:flex-start;margin-top:4px}
+.cd-dica{background:linear-gradient(120deg,var(--rose-2),var(--lilac-2));border:0} .cd-dica p{margin:6px 0 0;font-size:14.5px}
+.cd-compras-topo{display:flex;align-items:center;gap:12px} .cd-compras-topo>div{flex:1}
+.cd-barra{height:8px;background:var(--line);border-radius:9px;margin-top:6px;overflow:hidden} .cd-barra span{display:block;height:100%;background:var(--plum);border-radius:9px;transition:width .3s}
+.cd-grupo h3{font-size:16px;margin:0 0 6px}
+.cd-item{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.cd-item:last-child{border-bottom:0} .cd-item input{width:20px;height:20px;accent-color:var(--plum)} .cd-item span{flex:1} .cd-item em{font-style:normal;font-size:12px;color:var(--muted)}
+.cd-item.ok span{text-decoration:line-through;color:var(--muted)}
+.cd-x{border:0;background:transparent;font-size:20px;color:var(--muted);cursor:pointer}
+.cd-add{display:flex;gap:8px;margin-top:6px} .cd-add input{flex:1}
+.cd-opcoes{display:flex;flex-direction:column;gap:8px;max-height:55vh;overflow:auto}
+.cd-op{display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:10px 12px;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+.cd-op b{display:block;color:var(--plum)} .cd-op small{color:var(--muted);font-size:12.5px} .cd-op.on{border-color:var(--plum);box-shadow:0 0 0 1.5px var(--plum)}
+.cd-op .cd-emo{width:42px;height:42px;flex-basis:42px;font-size:24px}
+.cd-rodape{font-size:12px;margin:16px 0 0}
+@media (max-width:640px){ .cd-det{padding-left:16px} .cd-grade{grid-template-columns:1fr} }
+.cd-treino{justify-content:flex-start;margin:12px 2px 0;font-size:14.5px}
 </style>
 </head>
 <body>
@@ -1886,7 +1937,7 @@ function diasMenstruacao() {
 VIEWS.saude = () => {
   const sub = subAtual("saude", "hoje");
   const dir = sub === "dores" ? `<button class="btn" data-act="novaDor">${ic("plus")}Registrar dor</button>` : sub === "ciclo" ? `<button class="btn" data-act="novoCiclo">${ic("plus")}Registrar menstruação</button>` : "";
-  return ph("Saúde", "Água, alimentação, dores e ciclo, no seu ritmo.", dir, true) + subtabs("saude", [["hoje", "Hoje"], ["dores", "Dores"], ["ciclo", "Ciclo"], ["semana", "Semana"]]) + SAU[sub]();
+  return ph("Saúde", "Água, alimentação, dores e ciclo, no seu ritmo.", dir, true) + subtabs("saude", [["hoje", "Hoje"], ["cardapio", "Cardápio"], ["dores", "Dores"], ["ciclo", "Ciclo"], ["semana", "Semana"]]) + SAU[sub]();
 };
 const SAU = {};
 SAU.hoje = () => {
@@ -2664,6 +2715,181 @@ document.addEventListener("click", e => { const r = $("#fxRes"); if (r && !e.tar
 // dica (tooltip) dos gráficos
 document.addEventListener("mouseover", e => { const t = e.target.closest("[data-tip]"); const tip = $("#tip"); if (t) { tip.textContent = t.dataset.tip; tip.style.opacity = 1; } else tip.style.opacity = 0; });
 document.addEventListener("mousemove", e => { const tip = $("#tip"); if (tip.style.opacity === "1") { tip.style.left = Math.min(window.innerWidth - tip.offsetWidth - 8, e.clientX + 12) + "px"; tip.style.top = (e.clientY - 34) + "px"; } });
+
+// =================== CARDÁPIO: semana, metas, pré-treino, marmitas e compras do mês ===================
+// categorias da lista de compras
+const CAT_C = { horti: "🥬 Hortifruti", carne: "🍗 Carnes e ovos", lat: "🧀 Laticínios", merc: "🛒 Mercearia", pad: "🍞 Padaria" };
+// [id, nome, emoji, tempo, [[ingrediente, categoria]], modo de preparo, etiquetas]
+const PRATOS = {
+  cafe: [
+    ["c1", "Pão com ovo mexido", "🍳", "10 min", [["Pão francês ou integral", "pad"], ["Ovos", "carne"], ["Queijo branco", "lat"]], "Mexa 2 ovos na frigideira com uma pitada de sal. Coloque no pão com uma fatia de queijo branco.", ["proteína", "rápido"]],
+    ["c2", "Tapioca de queijo e tomate", "🫓", "10 min", [["Goma de tapioca", "merc"], ["Queijo muçarela", "lat"], ["Tomate", "horti"]], "Espalhe 3 colheres de goma na frigideira quente. Quando firmar, recheie com queijo e tomate e dobre.", ["sem glúten", "rápido"]],
+    ["c3", "Iogurte com granola e banana", "🥣", "3 min", [["Iogurte natural", "lat"], ["Granola", "merc"], ["Banana", "horti"]], "Iogurte no pote, banana em rodelas e 2 colheres de granola por cima. Um fio de mel se quiser.", ["sem fogão", "rápido"]],
+    ["c4", "Cuscuz com ovo", "🌽", "12 min", [["Flocão de milho", "merc"], ["Ovos", "carne"], ["Manteiga", "lat"]], "Hidrate o flocão com água e sal, cozinhe no vapor por 8 min. Sirva com ovo frito ou cozido e um pouco de manteiga.", ["sustenta", "nordestino"]],
+    ["c5", "Overnight de aveia", "🫙", "5 min (na noite antes)", [["Aveia em flocos", "merc"], ["Leite", "lat"], ["Morango ou banana", "horti"], ["Mel", "merc"]], "À noite, misture 4 colheres de aveia com meio copo de leite num pote. De manhã, cubra com fruta e mel. É só pegar e ir.", ["prepara antes", "sem fogão"]],
+    ["c6", "Vitamina de banana com aveia", "🥤", "5 min", [["Banana", "horti"], ["Leite", "lat"], ["Aveia em flocos", "merc"]], "Bata 1 banana, 1 copo de leite e 2 colheres de aveia no liquidificador.", ["rápido", "fácil de levar"]],
+    ["c7", "Pão integral com pasta de amendoim", "🥜", "3 min", [["Pão integral", "pad"], ["Pasta de amendoim", "merc"], ["Banana", "horti"]], "Passe pasta de amendoim no pão e cubra com rodelas de banana.", ["energia", "sem fogão"]],
+  ],
+  almoco: [
+    ["a1", "Frango grelhado, arroz, feijão e salada", "🍗", "30 min", [["Peito de frango", "carne"], ["Arroz", "merc"], ["Feijão", "merc"], ["Alface", "horti"], ["Tomate", "horti"], ["Cenoura", "horti"]], "Tempere filés de frango com alho, sal e limão e grelhe. Arroz e feijão da semana. Salada separada num potinho para não murchar.", ["marmita", "clássico"]],
+    ["a2", "Carne moída com legumes", "🥘", "25 min", [["Carne moída", "carne"], ["Abobrinha", "horti"], ["Cenoura", "horti"], ["Arroz", "merc"], ["Feijão", "merc"]], "Refogue a carne com cebola e alho, junte abobrinha e cenoura em cubinhos e cozinhe até ficarem macias. Sirva com arroz e feijão.", ["marmita", "congela bem"]],
+    ["a3", "Strogonoff de frango leve", "🍛", "30 min", [["Peito de frango", "carne"], ["Creme de leite light", "lat"], ["Molho de tomate", "merc"], ["Champignon", "merc"], ["Arroz", "merc"], ["Brócolis", "horti"]], "Doure o frango em cubos, junte molho de tomate e champignon, desligue e misture o creme de leite. Arroz e brócolis no vapor.", ["marmita", "favorito"]],
+    ["a4", "Escondidinho de batata-doce com frango", "🍠", "40 min", [["Batata-doce", "horti"], ["Peito de frango", "carne"], ["Queijo muçarela", "lat"]], "Cozinhe e amasse a batata-doce. Frango cozido e desfiado com tempero. Monte: frango embaixo, purê em cima, queijo e forno por 15 min.", ["marmita", "congela bem"]],
+    ["a5", "Tilápia com purê de abóbora", "🐟", "30 min", [["Filé de tilápia", "carne"], ["Abóbora cabotiá", "horti"], ["Arroz", "merc"], ["Limão", "horti"]], "Tempere o peixe com limão e sal e asse ou grelhe. Cozinhe a abóbora e amasse com uma colher de manteiga.", ["marmita", "leve"]],
+    ["a6", "Omelete de forno com legumes", "🥚", "35 min", [["Ovos", "carne"], ["Espinafre", "horti"], ["Tomate", "horti"], ["Queijo muçarela", "lat"], ["Arroz", "merc"], ["Feijão", "merc"]], "Bata 6 ovos com legumes picados e queijo, coloque numa forma untada e asse por 25 min. Corte em quadrados para a semana.", ["marmita", "barato"]],
+    ["a7", "Macarrão integral à bolonhesa", "🍝", "25 min", [["Macarrão integral", "merc"], ["Carne moída", "carne"], ["Molho de tomate", "merc"], ["Cenoura", "horti"]], "Refogue a carne, junte molho de tomate e cenoura ralada. Misture ao macarrão cozido.", ["marmita", "conforto"]],
+  ],
+  lanche: [
+    ["l1", "Fruta + castanhas", "🍎", "1 min", [["Maçã ou pera", "horti"], ["Castanhas ou amendoim", "merc"]], "Uma fruta e um punhadinho de castanhas. Fácil de levar na bolsa.", ["na bolsa", "sem fogão"]],
+    ["l2", "Pão de queijo de frigideira", "🧀", "8 min", [["Goma de tapioca", "merc"], ["Ovos", "carne"], ["Queijo muçarela", "lat"]], "Misture 1 ovo, 2 colheres de goma e queijo ralado. Doure dos dois lados na frigideira.", ["quentinho", "rápido"]],
+    ["l3", "Iogurte com mel", "🍯", "1 min", [["Iogurte natural", "lat"], ["Mel", "merc"]], "Um potinho de iogurte com um fio de mel.", ["sem fogão"]],
+    ["l4", "Banana com aveia e canela", "🍌", "2 min", [["Banana", "horti"], ["Aveia em flocos", "merc"], ["Canela", "merc"]], "Amasse a banana, cubra com aveia e canela. Doce sem açúcar.", ["doce", "sem fogão"]],
+    ["l5", "Torrada com cottage e tomate", "🍅", "3 min", [["Torrada integral", "pad"], ["Queijo cottage", "lat"], ["Tomate", "horti"]], "Torradas com cottage e tomatinho picado com orégano.", ["salgadinho", "rápido"]],
+    ["l6", "Pipoca de panela", "🍿", "6 min", [["Milho de pipoca", "merc"]], "Pipoca com pouquinho de óleo e uma pitada de sal.", ["salgadinho", "barato"]],
+    ["l7", "Ovo cozido + fruta", "🥚", "10 min", [["Ovos", "carne"], ["Banana", "horti"]], "Cozinhe alguns ovos no domingo e guarde na geladeira. Pegue um com uma fruta.", ["proteína", "prepara antes"]],
+  ],
+  pre: [
+    ["p1", "Banana com pasta de amendoim", "🍌", "1 min", [["Banana", "horti"], ["Pasta de amendoim", "merc"]], "Coma 30 a 60 min antes do treino.", ["30–60 min antes"]],
+    ["p2", "Tapioca com ovo", "🫓", "8 min", [["Goma de tapioca", "merc"], ["Ovos", "carne"]], "Boa para 1 h antes: dá energia e sustenta.", ["1 h antes"]],
+    ["p3", "Iogurte com granola", "🥣", "2 min", [["Iogurte natural", "lat"], ["Granola", "merc"]], "Leve e rápido, 30 a 60 min antes.", ["30–60 min antes"]],
+    ["p4", "Vitamina de banana", "🥤", "5 min", [["Banana", "horti"], ["Leite", "lat"], ["Aveia em flocos", "merc"]], "Boa se você não tem fome antes de treinar.", ["fácil de engolir"]],
+    ["p5", "Pão com queijo e suco natural", "🧃", "3 min", [["Pão francês ou integral", "pad"], ["Queijo branco", "lat"], ["Laranja", "horti"]], "Carboidrato e um pouco de proteína, 1 h antes.", ["1 h antes"]],
+  ],
+};
+const CD_REFS = [["cafe", "Café da manhã", "☀️"], ["almoco", "Almoço", "🍱"], ["lanche", "Petisquinho da tarde", "🍓"], ["pre", "Antes da academia", "💪"]];
+const BASICOS = [["Arroz", "merc"], ["Feijão", "merc"], ["Azeite", "merc"], ["Alho e cebola", "horti"], ["Sal e temperos", "merc"], ["Água / garrafinha", "merc"]];
+const prato = (ref, id) => (PRATOS[ref] || []).find(p => p[0] === id) || null;
+const DIAS_C = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
+const cardapio = () => D.prefs.cardapio || {};
+const diaSemana = iso => (new Date(iso + "T12:00:00").getDay() + 6) % 7; // 0 = segunda
+const isoDaSemana = i => somaDias(hoje(), i - diaSemana(hoje()));
+const diaDeTreino = iso => { const m = (cardapio().treinoDias || {})[diaSemana(iso)]; if (m != null) return !!m; try { return !!planoPara(iso); } catch { return false; } };
+function semanaPadrao() {
+  const sem = {}, emb = a => a.slice().sort(() => Math.random() - .5);
+  const c = emb(PRATOS.cafe), a = emb(PRATOS.almoco), l = emb(PRATOS.lanche), p = emb(PRATOS.pre);
+  for (let i = 0; i < 7; i++) sem[i] = { cafe: c[i % c.length][0], almoco: a[Math.floor(i / 2) % 4][0], lanche: l[i % l.length][0], pre: p[i % p.length][0] }; // almoço repete em dupla: rende marmita
+  return sem;
+}
+async function salvarCardapio(patch) { const c = { ...cardapio(), ...patch }; D.prefs = { ...D.prefs, cardapio: c }; await salvarPrefs({ cardapio: c }); render(); }
+const semanaC = () => cardapio().semana || null;
+// metas do dia
+const METAS_A = [["cafe", "Tomei café", "☀️"], ["almoco", "Almocei", "🍱"], ["lanche", "Fiz o lanchinho", "🍓"], ["pre", "Comi antes do treino", "💪"]];
+const metasDia = iso => ((cardapio().metas || {})[iso]) || {};
+async function marcarMeta(k) {
+  const iso = hoje(), m = { ...(cardapio().metas || {}) }; const d = { ...(m[iso] || {}) }; d[k] = d[k] ? 0 : 1; m[iso] = d;
+  // guarda só os últimos 60 dias
+  const corte = somaDias(iso, -60); for (const x of Object.keys(m)) if (x < corte) delete m[x];
+  await salvarCardapio({ metas: m });
+  if (d[k]) toast(k === "pre" ? "Isso! Treinar alimentada é treinar bem 💪" : "Boa! ✿");
+}
+function anel(pct, cor, txt, sub) {
+  const r = 26, c = 2 * Math.PI * r;
+  return `<div class="cd-anel"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="${cor}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(c * Math.min(1, pct)).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 32 32)"/></svg><b>${txt}</b><span>${sub}</span></div>`;
+}
+function cardMetas() {
+  const md = metasDia(hoje()), treinoHoje = diaDeTreino(hoje());
+  const lista = METAS_A.filter(([k]) => k !== "pre" || treinoHoje);
+  const sem = [...Array(7)].map((_, i) => isoDaSemana(i)).filter(x => x <= hoje());
+  const conta = k => sem.filter(x => metasDia(x)[k]).length;
+  const diasTreino = sem.filter(diaDeTreino).length;
+  const cores = { cafe: "#e6b84a", almoco: "#8fb39a", lanche: "#e8a8b6", pre: "#6b3a5e" };
+  let seq = 0, d = hoje(); if (!metasDia(d).cafe) d = somaDias(d, -1); // hoje ainda dá tempo de marcar
+  while (metasDia(d).cafe && seq < 60) { seq++; d = somaDias(d, -1); }
+  return `<div class="card cd-metas"><div class="ch"><h3>Metas de hoje</h3>${seq > 1 ? `<span class="tag lil">🔥 ${seq} dias sem pular o café</span>` : ""}</div>
+    <div class="cd-chips">${lista.map(([k, n, e]) => `<button class="cd-chip ${md[k] ? "on" : ""}" data-act="cdMeta" data-v="${k}"><span>${md[k] ? "✓" : e}</span>${n}</button>`).join("")}</div>
+    <div class="cd-aneis">${anel(conta("cafe") / Math.max(1, sem.length), cores.cafe, `${conta("cafe")}/${sem.length}`, "cafés")}${anel(conta("almoco") / Math.max(1, sem.length), cores.almoco, `${conta("almoco")}/${sem.length}`, "almoços")}${anel(conta("lanche") / Math.max(1, sem.length), cores.lanche, `${conta("lanche")}/${sem.length}`, "lanchinhos")}${diasTreino ? anel(conta("pre") / diasTreino, cores.pre, `${conta("pre")}/${diasTreino}`, "pré-treinos") : ""}</div>
+    <p class="hint" style="margin:10px 0 0">Na semana até hoje. Toque nas metas quando fizer cada refeição.</p></div>`;
+}
+function cardPrato(ref, id, dia, rotulo) {
+  const p = prato(ref, id); if (!p) return "";
+  const [pid, nome, emo, tempo, ing, modo, tags] = p; const aberto = S.cdAberto === `${dia}-${ref}`;
+  return `<div class="cd-prato ${ref}"><button class="cd-topo" data-act="cdAbrir" data-v="${dia}-${ref}"><span class="cd-emo">${emo}</span><span class="cd-txt"><small>${rotulo}</small><b>${esc(nome)}</b><span class="cd-tags"><i>⏱ ${tempo}</i>${tags.map(t => `<i>${t}</i>`).join("")}</span></span><span class="cd-seta">${aberto ? "−" : "+"}</span></button>
+    ${aberto ? `<div class="cd-det"><div><b>Você vai precisar</b><ul>${ing.map(([n]) => `<li>${esc(n)}</li>`).join("")}</ul></div><div><b>Como fazer</b><p>${esc(modo)}</p></div>
+      <div class="cd-acoes"><button class="btn sec sm" data-act="cdTrocar" data-dia="${dia}" data-ref="${ref}">Trocar opção</button><button class="btn ghost sm" data-act="cdSortear" data-dia="${dia}" data-ref="${ref}">🎲 Me surpreenda</button></div></div>` : ""}</div>`;
+}
+function vistaSemana() {
+  const sem = semanaC();
+  if (!sem) return `<div class="card cd-vazio"><div class="cd-big">🥗</div><h3>Seu cardápio da semana em 1 toque</h3><p>Eu monto uma semana gostosa e simples, com café, almoço (que vira marmita), lanchinho e o que comer antes da academia. Depois você troca o que quiser.</p><button class="btn" data-act="cdMontar">Montar minha semana</button></div>`;
+  const dia = S.cdDia != null ? S.cdDia : diaSemana(hoje());
+  const iso = isoDaSemana(dia), treino = diaDeTreino(iso), d = sem[dia] || {};
+  return cardMetas() + `<div class="cd-dias">${DIAS_C.map((n, i) => { const x = isoDaSemana(i); return `<button class="cd-dia ${i === dia ? "on" : ""} ${x === hoje() ? "hoje" : ""}" data-act="cdDia" data-v="${i}"><span>${n}</span><b>${+x.slice(8)}</b>${diaDeTreino(x) ? `<em>💪</em>` : ""}</button>`; }).join("")}</div>
+    <div class="cd-lista">${cardPrato("cafe", d.cafe, dia, "☀️ Café da manhã")}
+      ${treino ? `<div class="cd-aviso">💪 <b>Dia de treino.</b> Coma o lanchinho “Antes da academia” 30 a 60 min antes. Nada de treinar de estômago vazio.</div>` : ""}
+      ${cardPrato("almoco", d.almoco, dia, "🍱 Almoço · marmita")}
+      ${cardPrato("lanche", d.lanche, dia, "🍓 Petisquinho da tarde")}
+      ${treino ? cardPrato("pre", d.pre, dia, "💪 Antes da academia") : ""}</div>
+    <label class="chk cd-treino"><input type="checkbox" data-chg="cdTreinoDia" data-v="${dia}" ${treino ? "checked" : ""}> 💪 Vou treinar na ${["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"][dia]}</label>
+    <div class="actions" style="justify-content:flex-start"><button class="btn ghost sm" data-act="cdMontar">🎲 Sortear outra semana</button></div>`;
+}
+function vistaPre() {
+  return `<div class="card cd-pre"><div class="cd-big">💪</div><h3>Antes da academia, com pressão baixa</h3>
+    <ul class="cd-dicas">
+      <li><b>Nunca treine de estômago vazio.</b> Coma algo 30 a 60 min antes: um carboidrato (fruta, pão, tapioca) com um pouco de proteína (ovo, iogurte, pasta de amendoim).</li>
+      <li><b>Água o dia todo</b>, não só no treino. Leve a garrafinha e vá bebendo entre as séries.</li>
+      <li><b>Lanchinho de emergência na bolsa:</b> banana, castanhas ou uma barrinha.</li>
+      <li><b>Levante devagar</b> depois de exercícios deitada ou agachada, e evite ficar parada em pé muito tempo.</li>
+      <li><b>Sentiu tontura, visão escurecendo ou enjoo?</b> Pare, sente ou deite com as pernas para cima, beba água e coma algo. Se não passar, peça ajuda.</li>
+      <li>Converse com seu médico ou nutricionista sobre sua pressão: eles podem ajustar coisas como sal e líquidos para o seu caso.</li>
+    </ul></div>
+    <h3 class="cd-sub">Boas opções para antes do treino</h3>
+    <div class="cd-grade">${PRATOS.pre.map(([id, n, e, t, , modo, tags]) => `<div class="cd-mini"><span class="cd-emo">${e}</span><b>${esc(n)}</b><small>${esc(modo)}</small><span class="cd-tags">${tags.map(x => `<i>${x}</i>`).join("")}</span></div>`).join("")}</div>`;
+}
+function vistaMarmitas() {
+  const sem = semanaC(); if (!sem) return `<div class="card cd-vazio"><div class="cd-big">🍱</div><h3>Monte a semana primeiro</h3><p>As marmitas saem dos almoços do seu cardápio.</p><button class="btn" data-act="cdMontar">Montar minha semana</button></div>`;
+  const qt = {}; for (let i = 0; i < 7; i++) { const id = (sem[i] || {}).almoco; if (id) qt[id] = (qt[id] || 0) + 1; }
+  const feitas = cardapio().marmitasFeitas || {};
+  return `<div class="card cd-dica"><b>🍱 Dia de marmitas</b><p>Separe 1 a 2 horas no domingo: cozinhe o arroz e o feijão da semana, prepare as carnes e os legumes e divida nos potes. Na geladeira duram até 3 ou 4 dias; no congelador, até 1 mês. Salada vai em pote separado.</p></div>
+    <div class="cd-grade">${Object.entries(qt).map(([id, n]) => { const p = prato("almoco", id); if (!p) return ""; const [, nome, e, tempo, ing, modo] = p; return `<div class="cd-mini marm ${feitas[id] ? "feita" : ""}"><span class="cd-emo">${e}</span><b>${esc(nome)}</b><span class="tag lil">${n} marmita${n > 1 ? "s" : ""}</span><small>${esc(modo)}</small><small class="hint">⏱ ${tempo} · ${ing.map(x => x[0]).join(", ")}</small><button class="btn ${feitas[id] ? "ghost" : "sec"} sm" data-act="cdMarmita" data-v="${id}">${feitas[id] ? "✓ Pronta" : "Marcar como pronta"}</button></div>`; }).join("")}</div>`;
+}
+function itensCompra() {
+  const sem = semanaC() || {}, cont = {};
+  for (let i = 0; i < 7; i++) for (const [ref] of CD_REFS) { if (ref === "pre" && !diaDeTreino(isoDaSemana(i))) continue; const p = prato(ref, (sem[i] || {})[ref]); if (p) p[4].forEach(([n, c]) => { cont[n] = cont[n] || { c, x: 0 }; cont[n].x++; }); }
+  BASICOS.forEach(([n, c]) => { cont[n] = cont[n] || { c, x: 0 }; });
+  (cardapio().extras || []).forEach(n => { cont[n] = cont[n] || { c: "extra", x: 0 }; });
+  return cont;
+}
+function vistaCompras() {
+  if (!semanaC()) return `<div class="card cd-vazio"><div class="cd-big">🛒</div><h3>Sua lista sai do cardápio</h3><p>Monte a semana e eu faço a lista da compra do mês, separada por seção do mercado.</p><button class="btn" data-act="cdMontar">Montar minha semana</button></div>`;
+  const it = itensCompra(), ok = cardapio().compras || {};
+  const grupos = {}; for (const [n, v] of Object.entries(it)) (grupos[v.c] = grupos[v.c] || []).push([n, v.x]);
+  const total = Object.keys(it).length, marc = Object.keys(it).filter(n => ok[n]).length;
+  return `<div class="card cd-compras-topo"><div><b>${marc} de ${total} itens no carrinho</b><div class="cd-barra"><span style="width:${total ? marc / total * 100 : 0}%"></span></div></div><button class="btn ghost sm" data-act="cdLimparCompras">Novo mês</button></div>
+    <p class="hint" style="margin:0 0 12px">“usa ~N× no mês” conta quantas vezes o item aparece no seu cardápio em 4 semanas, para você calcular a quantidade.</p>
+    ${Object.entries({ ...CAT_C, extra: "➕ Meus itens" }).filter(([c]) => grupos[c]).map(([c, nomeC]) => `<div class="card cd-grupo"><h3>${nomeC}</h3>${grupos[c].sort().map(([n, x]) => `<label class="cd-item ${ok[n] ? "ok" : ""}"><input type="checkbox" data-chg="cdCompra" data-v="${esc(n)}" ${ok[n] ? "checked" : ""}><span>${esc(n)}</span>${x ? `<em>usa ~${x * 4}× no mês</em>` : c === "extra" ? `<button class="cd-x" data-act="cdTirarExtra" data-v="${esc(n)}" aria-label="Remover">×</button>` : `<em>básico</em>`}</label>`).join("")}</div>`).join("")}
+    <form class="cd-add" data-form="cdExtra"><input type="text" id="cdExtraTxt" placeholder="Adicionar item (ex.: papel-toalha)" maxlength="40"><button class="btn sec" type="submit">${ic("plus")}</button></form>`;
+}
+SAU.cardapio = () => {
+  const aba = S.cdAba || "semana";
+  return `<div class="cd-abas">${[["semana", "📅 Semana"], ["pre", "💪 Antes do treino"], ["marmitas", "🍱 Marmitas"], ["compras", "🛒 Compras do mês"]].map(([k, n]) => `<button class="${aba === k ? "on" : ""}" data-act="cdAba" data-v="${k}">${n}</button>`).join("")}</div>
+    ${aba === "pre" ? vistaPre() : aba === "marmitas" ? vistaMarmitas() : aba === "compras" ? vistaCompras() : vistaSemana()}
+    <p class="hint cd-rodape">Sugestões gerais de alimentação, não substituem nutricionista. Ajuste as porções à sua fome e à sua rotina.</p>`;
+};
+function trocarPrato(dia, ref) {
+  const sem = semanaC() || {}; const atual = (sem[dia] || {})[ref];
+  abrir(`<h2>Escolher ${CD_REFS.find(r => r[0] === ref)[1].toLowerCase()}</h2><div class="cd-opcoes">${PRATOS[ref].map(([id, n, e, t, , , tags]) => `<button class="cd-op ${id === atual ? "on" : ""}" data-act="cdEscolher" data-dia="${dia}" data-ref="${ref}" data-v="${id}"><span class="cd-emo">${e}</span><span><b>${esc(n)}</b><small>⏱ ${t} · ${tags.join(" · ")}</small></span></button>`).join("")}</div>
+    <label class="chk" style="justify-content:flex-start;margin-top:10px"><input type="checkbox" id="cdTodos"> Usar em todos os dias da semana</label>
+    <div class="actions"><button class="btn ghost" data-act="fechar">Fechar</button></div>`);
+}
+async function escolherPrato(dia, ref, id, todos) {
+  const sem = { ...(semanaC() || semanaPadrao()) };
+  for (let i = 0; i < 7; i++) if (todos || i === +dia) sem[i] = { ...(sem[i] || {}), [ref]: id };
+  fechar(); await salvarCardapio({ semana: sem }); toast("Cardápio atualizado ✿");
+}
+Object.assign(ACT, {
+  cdAba: el => { S.cdAba = el.dataset.v; render(); },
+  cdDia: el => { S.cdDia = +el.dataset.v; S.cdAberto = null; render(); },
+  cdAbrir: el => { S.cdAberto = S.cdAberto === el.dataset.v ? null : el.dataset.v; render(); },
+  cdMontar: async () => { await salvarCardapio({ semana: semanaPadrao(), marmitasFeitas: {} }); S.cdAba = "semana"; toast("Semana montada! Toque num prato para ver a receita ✿"); },
+  cdTrocar: el => trocarPrato(el.dataset.dia, el.dataset.ref),
+  cdEscolher: el => escolherPrato(el.dataset.dia, el.dataset.ref, el.dataset.v, !!($("#cdTodos") || {}).checked),
+  cdSortear: el => { const ops = PRATOS[el.dataset.ref].filter(p => p[0] !== ((semanaC() || {})[el.dataset.dia] || {})[el.dataset.ref]); escolherPrato(el.dataset.dia, el.dataset.ref, ops[Math.floor(Math.random() * ops.length)][0], false); },
+  cdMeta: el => marcarMeta(el.dataset.v),
+  cdMarmita: el => { const f = { ...(cardapio().marmitasFeitas || {}) }; f[el.dataset.v] = !f[el.dataset.v]; salvarCardapio({ marmitasFeitas: f }); },
+  cdLimparCompras: async () => { if (!(await confirmar("Começar a lista de um mês novo? Os itens marcados voltam a ficar desmarcados.", "Novo mês"))) return; salvarCardapio({ compras: {} }); },
+  cdTirarExtra: el => { const ex = (cardapio().extras || []).filter(n => n !== el.dataset.v); salvarCardapio({ extras: ex }); },
+});
+Object.assign(CHG, { cdTreinoDia: el => { const t = { ...(cardapio().treinoDias || {}) }; t[el.dataset.v] = el.checked ? 1 : 0; salvarCardapio({ treinoDias: t }); }, cdCompra: el => { const c = { ...(cardapio().compras || {}) }; if (el.checked) c[el.dataset.v] = 1; else delete c[el.dataset.v]; salvarCardapio({ compras: c }); } });
+document.addEventListener("submit", e => { if (e.target.dataset && e.target.dataset.form === "cdExtra") { e.preventDefault(); const n = val("cdExtraTxt").trim(); if (!n) return; const ex = [...new Set([...(cardapio().extras || []), n])]; salvarCardapio({ extras: ex }); } });
 
 init();
 </script>
