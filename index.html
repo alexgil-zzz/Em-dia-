@@ -413,6 +413,17 @@ input[type=range]{width:100%}
 @media (max-width:640px){ .cd-det{padding-left:16px} .cd-grade{grid-template-columns:1fr} }
 .cd-treino{justify-content:flex-start;margin:12px 2px 0;font-size:14.5px}
 .cd-falta{border:1.5px dashed var(--lilac);background:transparent;padding:14px;font:inherit;color:var(--plum-2);cursor:pointer;text-align:left;width:100%}
+.cd-perfil h3{font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--plum);margin:0 0 4px}
+.cd-q{display:block;margin:14px 0 8px;color:var(--plum);font-size:15px}
+.cd-opg{display:flex;flex-wrap:wrap;gap:8px}
+.cd-opg button{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px;font:inherit;font-size:14.5px;color:var(--plum-2);cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
+.cd-opg button span{font-size:20px} .cd-opg button small{font-size:12px;color:var(--muted)}
+.cd-opg button.on{border-color:var(--plum);background:var(--lilac-2);box-shadow:0 0 0 1px var(--plum)}
+.cd-plano .cd-emo{width:44px;height:44px;font-size:24px} .cd-dica-obj{margin:10px 0 0;font-size:14px;color:var(--ink);background:var(--beige-2);border-radius:12px;padding:10px 12px}
+.cd-gosto{display:flex;align-items:center;gap:6px;flex-wrap:wrap} .cd-gosto span{font-size:13px;color:var(--muted);margin-right:2px}
+.cd-gosto button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font:inherit;font-size:13.5px;cursor:pointer;color:var(--plum-2)}
+.cd-gosto button.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.cd-plano .row{flex-wrap:nowrap!important} .cd-plano .row>.btn{flex:0 0 auto;width:auto}
 /* início do dia */
 .dia-grade{margin-bottom:18px}
 .dia-perg{margin:2px 0 8px;color:var(--muted);font-size:14px}
@@ -1974,7 +1985,7 @@ function diasMenstruacao() {
 VIEWS.saude = () => {
   const sub = subAtual("saude", "hoje");
   const dir = sub === "dores" ? `<button class="btn" data-act="novaDor">${ic("plus")}Registrar dor</button>` : sub === "ciclo" ? `<button class="btn" data-act="novoCiclo">${ic("plus")}Registrar menstruação</button>` : "";
-  return ph("Saúde", "Água, alimentação, dores e ciclo, no seu ritmo.", dir, true) + subtabs("saude", [["hoje", "Hoje"], ["cardapio", "Cardápio"], ["dores", "Dores"], ["ciclo", "Ciclo"], ["semana", "Semana"]]) + SAU[sub]();
+  return ph("Saúde", "Água, alimentação, dores e ciclo, no seu ritmo.", dir, true) + subtabs("saude", [["hoje", "Hoje"], ["cardapio", "Dieta"], ["dores", "Dores"], ["ciclo", "Ciclo"], ["semana", "Semana"]]) + SAU[sub]();
 };
 const SAU = {};
 SAU.hoje = () => {
@@ -2789,6 +2800,11 @@ const PRATOS = {
     ["a12", "Lasanha de abobrinha", "🥒", "45 min", [["Abobrinha", "horti"], ["Carne moída", "carne"], ["Molho de tomate", "merc"], ["Queijo muçarela", "lat"]], "Fatie a abobrinha em lâminas, intercale com carne moída ao sugo e queijo. Forno por 25 min.", ["marmita", "low carb"]],
     ["a13", "Frango com quiabo e angu", "🍲", "40 min", [["Coxa e sobrecoxa", "carne"], ["Quiabo", "horti"], ["Fubá", "merc"]], "Cozinhe o frango temperado, junte o quiabo no fim. Angu: fubá cozido em água com sal, mexendo.", ["marmita", "mineiro"]],
     ["a14", "Arroz de forno com frango e legumes", "🍚", "35 min", [["Arroz", "merc"], ["Peito de frango", "carne"], ["Ervilha e milho", "merc"], ["Queijo muçarela", "lat"]], "Misture arroz pronto, frango desfiado, ervilha e milho. Cubra com queijo e leve ao forno por 15 min.", ["marmita", "aproveita sobras"]],
+    ["a15", "Salada de pote com atum e grão-de-bico", "🥗", "5 min (na véspera)", [["Alface", "horti"], ["Tomate", "horti"], ["Atum em lata", "merc"], ["Grão-de-bico em lata", "merc"], ["Milho em lata", "merc"]], "Na véspera, monte no pote: molho no fundo, grão-de-bico, atum, milho, tomate e folhas por cima. Na hora é só chacoalhar.", ["sem fogão", "rápido", "prepara antes"]],
+    ["a16", "Frango de padaria com arroz de micro-ondas", "🍗", "8 min", [["Frango assado (padaria)", "carne"], ["Arroz pronto de micro-ondas", "merc"], ["Legumes congelados", "horti"]], "Compre um frango assado para a semana. Esquente o arroz pronto e os legumes congelados no micro-ondas.", ["rápido", "sem cozinhar"]],
+    ["a17", "Wrap de frango e salada", "🌯", "5 min", [["Pão folha (wrap)", "pad"], ["Frango assado (padaria)", "carne"], ["Alface", "horti"], ["Requeijão light", "lat"]], "Passe requeijão no wrap, recheie com frango desfiado e alface e enrole. Dá pra comer andando.", ["sem fogão", "rápido"]],
+    ["a18", "Arroz, ovo e salada pronta", "🍳", "10 min", [["Arroz pronto de micro-ondas", "merc"], ["Ovos", "carne"], ["Salada pronta (saquinho)", "horti"]], "Arroz pronto, 2 ovos mexidos e salada de saquinho já lavada. Pronto em 10 minutos.", ["rápido", "barato"]],
+    ["a19", "Sanduíche natural reforçado", "🥪", "5 min", [["Pão integral", "pad"], ["Peito de peru ou frango", "carne"], ["Queijo branco", "lat"], ["Tomate", "horti"], ["Cenoura", "horti"]], "Pão integral, peito de peru, queijo branco, tomate e cenoura ralada. Leve num pote.", ["sem fogão", "rápido"]],
   ],
   lanche: [
     ["l1", "Fruta + castanhas", "🍎", "1 min", [["Maçã ou pera", "horti"], ["Castanhas ou amendoim", "merc"]], "Uma fruta e um punhadinho de castanhas. Fácil de levar na bolsa.", ["na bolsa", "sem fogão"]],
@@ -2849,11 +2865,82 @@ const cardapio = () => D.prefs.cardapio || {};
 const diaSemana = iso => (new Date(iso + "T12:00:00").getDay() + 6) % 7; // 0 = segunda
 const isoDaSemana = i => somaDias(hoje(), i - diaSemana(hoje()));
 const diaDeTreino = iso => { const m = (cardapio().treinoDias || {})[diaSemana(iso)]; if (m != null) return !!m; try { return !!planoPara(iso); } catch { return false; } };
+
+// ---------- plano da dieta, restrições e gostos ----------
+const OBJETIVOS = [["emagrecer", "Emagrecer", "🌿"], ["massa", "Ganhar massa", "💪"], ["regular", "Regular a alimentação", "⏰"], ["energia", "Ter mais energia", "⚡"]];
+const TEMPOS = [["nenhum", "Quase nenhum", "Nada de fogão: montar e comer"], ["pouco", "Até 15 min", "Coisas rápidas no dia a dia"], ["fds", "Cozinho no fim de semana", "Faço marmitas pra semana"]];
+const RESTR = [["peixe", "Peixe", ["tilápia", "atum", "sardinha", "peixe"]], ["carne", "Carne vermelha", ["carne moída", "acém", "músculo"]], ["leite", "Leite e derivados", ["leite", "iogurte", "queijo", "requeijão", "creme de leite", "manteiga", "cottage", "pão de queijo"]], ["ovo", "Ovo", ["ovo"]], ["gluten", "Glúten (pão, macarrão)", ["pão", "macarrão", "torrada", "trigo", "granola", "wrap"]]];
+const LEVES = new Set(["c1", "c3", "c5", "c8", "c12", "c14", "a1", "a5", "a6", "a8", "a9", "a12", "a15", "a17", "a18", "a19", "l1", "l3", "l5", "l7", "l8", "l11", "l14", "j1", "j2", "j3", "j4", "j7", "j8", "p3", "p11", "p7"]);
+const PROTEICOS = new Set(["c1", "c4", "c6", "c7", "c8", "c9", "c10", "c12", "a1", "a2", "a3", "a4", "a7", "a9", "a10", "a13", "a14", "a16", "a19", "l2", "l7", "l9", "l10", "l13", "j3", "j5", "j10", "p1", "p2", "p4", "p8", "p9"]);
+const PESADOS = new Set(["c11", "c13", "l12", "j9", "a7", "p10"]);
+const perfilDieta = () => cardapio().perfil || null;
+const gostos = () => cardapio().gostos || {};
+const minutos = t => { const m = String(t).match(/\d+/); return /marmita|véspera|noite antes/.test(t) ? 0 : m ? +m[0] : 10; };
+const semFogao = p => p[6].some(t => /sem fogão|sem cozinhar/.test(t)) || minutos(p[3]) <= 5;
+function evitaIngr(p) {
+  const ev = (cardapio().evitar || []).map(x => x.toLowerCase()), pf = perfilDieta() || {}, rs = RESTR.filter(r => (pf.restr || []).includes(r[0]));
+  return p[4].some(([n]) => { const l = n.toLowerCase(); return ev.some(e => l.includes(e)) || rs.some(r => r[2].some(k => l.includes(k))); });
+}
+function opcoesFiltradas(ref, { soVisiveis = true } = {}) {
+  const pf = perfilDieta() || {}, g = gostos();
+  return PRATOS[ref].filter(p => !(soVisiveis && g[p[0]] === -1) && !evitaIngr(p))
+    .filter(p => pf.tempo === "nenhum" ? (minutos(p[3]) <= 10 && minutos(p[3]) > 0) || semFogao(p) : true)
+    .filter(p => p[0] !== "j6" || pf.tempo === "fds").map(p => {
+    let peso = 1, id = p[0], min = minutos(p[3]);
+    if (g[id] === 1) peso += 4;
+    if (pf.objetivo === "emagrecer") { if (LEVES.has(id)) peso += 2; if (PESADOS.has(id)) peso *= .25; }
+    if (pf.objetivo === "massa") { if (PROTEICOS.has(id)) peso += 2.5; }
+    if (pf.objetivo === "energia" && (PROTEICOS.has(id) || p[6].some(t => /energia|sustenta/.test(t)))) peso += 1.5;
+    if (pf.tempo === "nenhum" && semFogao(p)) peso *= 2;
+    if (pf.tempo === "pouco") peso *= min <= 15 ? 1.8 : .1;
+    if (pf.tempo === "fds" && ref === "almoco" && p[6].includes("marmita")) peso *= 1.6;
+    return { p, peso };
+  }).sort((a, b) => b.peso - a.peso);
+}
+function sortearDe(ref, evitar = []) {
+  let L = opcoesFiltradas(ref).filter(x => !evitar.includes(x.p[0])); if (!L.length) L = opcoesFiltradas(ref); if (!L.length) L = PRATOS[ref].map(p => ({ p, peso: 1 }));
+  let r = Math.random() * L.reduce((s, x) => s + x.peso, 0); for (const x of L) { r -= x.peso; if (r <= 0) return x.p[0]; } return L[0].p[0];
+}
 function semanaPadrao() {
-  const sem = {}, emb = a => a.slice().sort(() => Math.random() - .5);
-  const c = emb(PRATOS.cafe), a = emb(PRATOS.almoco), l = emb(PRATOS.lanche), p = emb(PRATOS.pre), j = emb(PRATOS.jantar);
-  for (let i = 0; i < 7; i++) sem[i] = { cafe: c[i % c.length][0], almoco: a[Math.floor(i / 2) % 4][0], lanche: l[i % l.length][0], jantar: j[i % j.length][0], pre: p[i % p.length][0] }; // almoço repete em dupla: rende marmita
+  const sem = {}, usados = { cafe: [], almoco: [], lanche: [], jantar: [], pre: [] };
+  const pega = ref => { let id = sortearDe(ref, usados[ref]); usados[ref].push(id); if (usados[ref].length > 4) usados[ref].shift(); return id; };
+  let alm = null;
+  for (let i = 0; i < 7; i++) { if (i % 2 === 0 || !alm) alm = pega("almoco"); sem[i] = { cafe: pega("cafe"), almoco: alm, lanche: pega("lanche"), jantar: pega("jantar"), pre: pega("pre") }; } // almoço repete em dupla: rende marmita
   return sem;
+}
+const DICA_OBJ = { emagrecer: "Pratos leves, metade do prato com salada e legumes, e sem pular refeições: fome demais leva a exageros.", massa: "Proteína em todas as refeições (ovo, frango, iogurte, carne) e não pule o lanche nem o pós-treino.", regular: "O segredo é o horário: café, almoço, lanche e jantar todo dia, mesmo que seja algo simples.", energia: "Coma a cada 3 ou 4 horas, beba água e nunca treine em jejum, ainda mais com pressão baixa." };
+function vistaPerfil() {
+  const pf = perfilDieta() || { restr: [] }, sel = S.cdPerfil || { objetivo: pf.objetivo, tempo: pf.tempo, restr: [...(pf.restr || [])] }; S.cdPerfil = sel;
+  return `<div class="card cd-perfil"><div class="cd-big">🥗</div><h3>${perfilDieta() ? "Ajustar minha dieta" : "Vamos montar sua dieta"}</h3><p class="hint" style="margin:0 0 14px">3 perguntinhas e eu filtro as sugestões pra você.</p>
+    <b class="cd-q">1. Qual é o seu plano?</b><div class="cd-opg">${OBJETIVOS.map(([k, n, e]) => `<button class="${sel.objetivo === k ? "on" : ""}" data-act="cdPf" data-k="objetivo" data-v="${k}"><span>${e}</span>${n}</button>`).join("")}</div>
+    <b class="cd-q">2. Quanto tempo você tem pra cozinhar?</b><div class="cd-opg">${TEMPOS.map(([k, n, d]) => `<button class="${sel.tempo === k ? "on" : ""}" data-act="cdPf" data-k="tempo" data-v="${k}"><b>${n}</b><small>${d}</small></button>`).join("")}</div>
+    <b class="cd-q">3. Tem algo que você não come? <small class="hint">(opcional)</small></b><div class="cd-opg">${RESTR.map(([k, n]) => `<button class="${sel.restr.includes(k) ? "on" : ""}" data-act="cdPfR" data-v="${k}">${n}</button>`).join("")}</div>
+    <div class="actions" style="justify-content:flex-start">${perfilDieta() ? `<button class="btn ghost" data-act="cdPfCancelar">Cancelar</button>` : ""}<button class="btn" data-act="cdPfSalvar" ${sel.objetivo && sel.tempo ? "" : "disabled"}>Montar minha dieta</button></div></div>`;
+}
+function cardPlano() {
+  const pf = perfilDieta(); if (!pf) return "";
+  const o = OBJETIVOS.find(x => x[0] === pf.objetivo) || OBJETIVOS[2], t = TEMPOS.find(x => x[0] === pf.tempo) || TEMPOS[1];
+  const nao = Object.values(gostos()).filter(v => v === -1).length, sim = Object.values(gostos()).filter(v => v === 1).length;
+  return `<div class="card cd-plano"><div class="row" style="align-items:center;gap:12px"><span class="cd-emo">${o[2]}</span><div class="grow"><b>Plano: ${o[1]}</b><div class="hint">Tempo pra cozinhar: ${t[1].toLowerCase()}${(pf.restr || []).length ? " · sem " + pf.restr.map(r => RESTR.find(x => x[0] === r)[1].toLowerCase()).join(", ") : ""}${sim ? ` · 👍 ${sim}` : ""}${nao ? ` · 👎 ${nao}` : ""}</div></div><button class="btn ghost sm" data-act="cdPfEditar">Mudar</button></div><p class="cd-dica-obj">${DICA_OBJ[o[0]]}</p></div>`;
+}
+function modalNaoGostei(id, ref, dia) {
+  const p = prato(ref, id); if (!p) return; S.cdMotivo = { id, ref, dia, ingr: [], motivos: [] };
+  abrir(`<h2>Por que não curtiu? 🤔</h2><p class="hint">Assim eu acerto mais nas próximas sugestões. <b>${esc(p[1])}</b> não aparece mais.</p>
+    ${p[4].length ? `<b class="cd-q">Algum ingrediente que você não gosta?</b><div class="cd-opg" id="cdMotIngr">${p[4].map(([n]) => `<button data-act="cdMotIngr" data-v="${esc(n)}">${esc(n)}</button>`).join("")}</div>` : ""}
+    <b class="cd-q">Outro motivo?</b><div class="cd-opg" id="cdMotOutros">${["Dá muito trabalho", "Não me sustenta", "Enjoei", "Não combina com meu horário"].map(n => `<button data-act="cdMotivo" data-v="${n}">${n}</button>`).join("")}</div>
+    <div class="actions"><button class="btn ghost" data-act="cdMotPular">Pular</button><button class="btn" data-act="cdMotSalvar">Salvar</button></div>`);
+}
+async function avaliarPrato(id, ref, dia, v) {
+  const g = { ...gostos() }; g[id] = g[id] === v ? 0 : v; if (!g[id]) delete g[id];
+  const patch = { gostos: g };
+  if (g[id] === -1) { // troca o prato nesta semana onde ele aparece
+    const sem = { ...(semanaC() || {}) }; for (let i = 0; i < 7; i++) if ((sem[i] || {})[ref] === id) sem[i] = { ...sem[i], [ref]: null };
+    D.prefs = { ...D.prefs, cardapio: { ...cardapio(), gostos: g } }; for (let i = 0; i < 7; i++) if (sem[i] && sem[i][ref] === null) sem[i][ref] = sortearDe(ref, [id]);
+    patch.semana = sem;
+  }
+  await salvarCardapio(patch);
+  if (g[id] === 1) toast("Anotado! Vai aparecer mais vezes 💜");
+  if (g[id] === -1) modalNaoGostei(id, ref, dia);
 }
 async function salvarCardapio(patch) { const c = { ...cardapio(), ...patch }; D.prefs = { ...D.prefs, cardapio: c }; await salvarPrefs({ cardapio: c }); render(); }
 const semanaC = () => cardapio().semana || null;
@@ -2887,20 +2974,21 @@ function cardMetas() {
 }
 function cardPrato(ref, id, dia, rotulo) {
   const p = prato(ref, id); if (!p) return `<button class="cd-prato cd-falta" data-act="cdTrocar" data-dia="${dia}" data-ref="${ref}">+ Escolher ${rotulo.replace(/^\S+\s/, "").toLowerCase()}</button>`;
-  const [pid, nome, emo, tempo, ing, modo, tags] = p; const aberto = S.cdAberto === `${dia}-${ref}`;
-  return `<div class="cd-prato ${ref}"><button class="cd-topo" data-act="cdAbrir" data-v="${dia}-${ref}"><span class="cd-emo">${emo}</span><span class="cd-txt"><small>${rotulo}</small><b>${esc(nome)}</b><span class="cd-tags"><i>⏱ ${tempo}</i>${tags.map(t => `<i>${t}</i>`).join("")}</span></span><span class="cd-seta">${aberto ? "−" : "+"}</span></button>
+  const [pid, nome, emo, tempo, ing, modo, tags] = p; const aberto = S.cdAberto === `${dia}-${ref}`, gv = gostos()[pid];
+  return `<div class="cd-prato ${ref}"><button class="cd-topo" data-act="cdAbrir" data-v="${dia}-${ref}"><span class="cd-emo">${emo}</span><span class="cd-txt"><small>${rotulo}${gv === 1 ? " · 💜 favorito" : ""}</small><b>${esc(nome)}</b><span class="cd-tags"><i>⏱ ${tempo}</i>${tags.map(t => `<i>${t}</i>`).join("")}</span></span><span class="cd-seta">${aberto ? "−" : "+"}</span></button>
     ${aberto ? `<div class="cd-det"><div><b>Você vai precisar</b><ul>${ing.map(([n]) => `<li>${esc(n)}</li>`).join("")}</ul></div><div><b>Como fazer</b><p>${esc(modo)}</p></div>
+      <div class="cd-gosto"><span>Curtiu?</span><button class="${gv === 1 ? "on" : ""}" data-act="cdGosto" data-v="1" data-id="${pid}" data-ref="${ref}" data-dia="${dia}">👍 Gostei</button><button class="${gv === -1 ? "on" : ""}" data-act="cdGosto" data-v="-1" data-id="${pid}" data-ref="${ref}" data-dia="${dia}">👎 Não gostei</button></div>
       <div class="cd-acoes"><button class="btn sec sm" data-act="cdTrocar" data-dia="${dia}" data-ref="${ref}">Trocar opção</button><button class="btn ghost sm" data-act="cdSortear" data-dia="${dia}" data-ref="${ref}">🎲 Me surpreenda</button></div></div>` : ""}</div>`;
 }
 function vistaSemana() {
   const sem = semanaC();
-  if (!sem) return `<div class="card cd-vazio"><div class="cd-big">🥗</div><h3>Seu cardápio da semana em 1 toque</h3><p>Eu monto uma semana gostosa e simples, com café, almoço (que vira marmita), lanchinho e o que comer antes da academia. Depois você troca o que quiser.</p><button class="btn" data-act="cdMontar">Montar minha semana</button></div>`;
+  if (!sem) return cardPlano() + `<div class="card cd-vazio"><div class="cd-big">🥗</div><h3>Sua dieta da semana em 1 toque</h3><p>Eu monto uma semana simples e do seu jeito, com café, almoço, lanchinho, jantar e o que comer antes da academia. Depois você troca o que quiser.</p><button class="btn" data-act="cdMontar">Montar minha semana</button></div>`;
   const dia = S.cdDia != null ? S.cdDia : diaSemana(hoje());
   const iso = isoDaSemana(dia), treino = diaDeTreino(iso), d = sem[dia] || {};
-  return cardMetas() + `<div class="cd-dias">${DIAS_C.map((n, i) => { const x = isoDaSemana(i); return `<button class="cd-dia ${i === dia ? "on" : ""} ${x === hoje() ? "hoje" : ""}" data-act="cdDia" data-v="${i}"><span>${n}</span><b>${+x.slice(8)}</b>${diaDeTreino(x) ? `<em>💪</em>` : ""}</button>`; }).join("")}</div>
+  return cardPlano() + cardMetas() + `<div class="cd-dias">${DIAS_C.map((n, i) => { const x = isoDaSemana(i); return `<button class="cd-dia ${i === dia ? "on" : ""} ${x === hoje() ? "hoje" : ""}" data-act="cdDia" data-v="${i}"><span>${n}</span><b>${+x.slice(8)}</b>${diaDeTreino(x) ? `<em>💪</em>` : ""}</button>`; }).join("")}</div>
     <div class="cd-lista">${cardPrato("cafe", d.cafe, dia, "☀️ Café da manhã")}
       ${treino ? `<div class="cd-aviso">💪 <b>Dia de treino.</b> Coma o lanchinho “Antes da academia” 30 a 60 min antes. Nada de treinar de estômago vazio.</div>` : ""}
-      ${cardPrato("almoco", d.almoco, dia, "🍱 Almoço · marmita")}
+      ${cardPrato("almoco", d.almoco, dia, (perfilDieta() || {}).tempo === "fds" ? "🍱 Almoço · marmita" : "🍱 Almoço")}
       ${cardPrato("lanche", d.lanche, dia, "🍓 Petisquinho da tarde")}
       ${cardPrato("jantar", d.jantar, dia, "🌙 Jantar")}
       ${treino ? cardPrato("pre", d.pre, dia, "💪 Antes da academia") : ""}</div>
@@ -2947,6 +3035,7 @@ function vistaCompras() {
     <form class="cd-add" data-form="cdExtra"><input type="text" id="cdExtraTxt" placeholder="Adicionar item (ex.: papel-toalha)" maxlength="40"><button class="btn sec" type="submit">${ic("plus")}</button></form>`;
 }
 SAU.cardapio = () => {
+  if (!perfilDieta() || S.cdEditPerfil) return vistaPerfil() + `<p class="hint cd-rodape">Sugestões gerais de alimentação, não substituem nutricionista.</p>`;
   const aba = S.cdAba || "semana";
   return `<div class="cd-abas">${[["semana", "📅 Semana"], ["pre", "💪 Antes do treino"], ["marmitas", "🍱 Marmitas"], ["compras", "🛒 Compras do mês"]].map(([k, n]) => `<button class="${aba === k ? "on" : ""}" data-act="cdAba" data-v="${k}">${n}</button>`).join("")}</div>
     ${aba === "pre" ? vistaPre() : aba === "marmitas" ? vistaMarmitas() : aba === "compras" ? vistaCompras() : vistaSemana()}
@@ -2954,14 +3043,15 @@ SAU.cardapio = () => {
 };
 function trocarPrato(dia, ref) {
   const sem = semanaC() || {}; const atual = (sem[dia] || {})[ref];
-  abrir(`<h2>Escolher ${CD_REFS.find(r => r[0] === ref)[1].toLowerCase()}</h2><div class="cd-opcoes">${PRATOS[ref].map(([id, n, e, t, , , tags]) => `<button class="cd-op ${id === atual ? "on" : ""}" data-act="cdEscolher" data-dia="${dia}" data-ref="${ref}" data-v="${id}"><span class="cd-emo">${e}</span><span><b>${esc(n)}</b><small>⏱ ${t} · ${tags.join(" · ")}</small></span></button>`).join("")}</div>
+  const L = opcoesFiltradas(ref), g = gostos(), ocultos = PRATOS[ref].length - L.length;
+  abrir(`<h2>Escolher ${CD_REFS.find(r => r[0] === ref)[1].toLowerCase()}</h2><p class="hint" style="margin:-4px 0 10px">Do que combina mais com o seu plano para o menos.${ocultos ? ` ${ocultos} opção(ões) escondida(s) pelo que você não gosta ou não come.` : ""}</p><div class="cd-opcoes">${L.map(({ p: [id, n, e, t, , , tags] }) => `<button class="cd-op ${id === atual ? "on" : ""}" data-act="cdEscolher" data-dia="${dia}" data-ref="${ref}" data-v="${id}"><span class="cd-emo">${e}</span><span><b>${g[id] === 1 ? "💜 " : ""}${esc(n)}</b><small>⏱ ${t} · ${tags.join(" · ")}</small></span></button>`).join("")}</div>
     <label class="chk" style="justify-content:flex-start;margin-top:10px"><input type="checkbox" id="cdTodos"> Usar em todos os dias da semana</label>
     <div class="actions"><button class="btn ghost" data-act="fechar">Fechar</button></div>`);
 }
 async function escolherPrato(dia, ref, id, todos) {
   const sem = { ...(semanaC() || semanaPadrao()) };
   for (let i = 0; i < 7; i++) if (todos || i === +dia) sem[i] = { ...(sem[i] || {}), [ref]: id };
-  fechar(); await salvarCardapio({ semana: sem }); toast("Cardápio atualizado ✿");
+  fechar(); await salvarCardapio({ semana: sem }); toast("Dieta atualizada ✿");
 }
 Object.assign(ACT, {
   cdAba: el => { S.cdAba = el.dataset.v; render(); },
@@ -2970,7 +3060,19 @@ Object.assign(ACT, {
   cdMontar: async () => { await salvarCardapio({ semana: semanaPadrao(), marmitasFeitas: {} }); S.cdAba = "semana"; toast("Semana montada! Toque num prato para ver a receita ✿"); },
   cdTrocar: el => trocarPrato(el.dataset.dia, el.dataset.ref),
   cdEscolher: el => escolherPrato(el.dataset.dia, el.dataset.ref, el.dataset.v, !!($("#cdTodos") || {}).checked),
-  cdSortear: el => { const ops = PRATOS[el.dataset.ref].filter(p => p[0] !== ((semanaC() || {})[el.dataset.dia] || {})[el.dataset.ref]); escolherPrato(el.dataset.dia, el.dataset.ref, ops[Math.floor(Math.random() * ops.length)][0], false); },
+  cdSortear: el => escolherPrato(el.dataset.dia, el.dataset.ref, sortearDe(el.dataset.ref, [((semanaC() || {})[el.dataset.dia] || {})[el.dataset.ref]]), false),
+  cdGosto: el => avaliarPrato(el.dataset.id, el.dataset.ref, el.dataset.dia, +el.dataset.v),
+  cdPf: el => { S.cdPerfil = { ...(S.cdPerfil || { restr: [] }), [el.dataset.k]: el.dataset.v }; render(); },
+  cdPfR: el => { const p = S.cdPerfil || { restr: [] }; const r = new Set(p.restr || []); r.has(el.dataset.v) ? r.delete(el.dataset.v) : r.add(el.dataset.v); S.cdPerfil = { ...p, restr: [...r] }; render(); },
+  cdPfEditar: () => { S.cdEditPerfil = true; S.cdPerfil = null; render(); window.scrollTo(0, 0); },
+  cdPfCancelar: () => { S.cdEditPerfil = false; S.cdPerfil = null; render(); },
+  cdPfSalvar: async () => { const p = S.cdPerfil; if (!p || !p.objetivo || !p.tempo) return; const novo = !perfilDieta(); D.prefs = { ...D.prefs, cardapio: { ...cardapio(), perfil: { objetivo: p.objetivo, tempo: p.tempo, restr: p.restr || [] } } }; S.cdEditPerfil = false; S.cdPerfil = null; await salvarCardapio({ perfil: cardapio().perfil, semana: semanaPadrao(), marmitasFeitas: {} }); S.cdAba = "semana"; toast(novo ? "Sua dieta está pronta! ✿" : "Plano atualizado e semana refeita ✿"); },
+  cdMotIngr: el => { el.classList.toggle("on"); },
+  cdMotivo: el => { el.classList.toggle("on"); },
+  cdMotPular: () => fechar(),
+  cdMotSalvar: async () => { const m = S.cdMotivo || {}; const ing = [...document.querySelectorAll("#cdMotIngr .on")].map(b => b.dataset.v); const mot = [...document.querySelectorAll("#cdMotOutros .on")].map(b => b.dataset.v);
+    const ev = [...new Set([...(cardapio().evitar || []), ...ing])]; const reg = [...(cardapio().motivos || []), { id: m.id, mot, ing, em: hoje() }].slice(-50);
+    fechar(); await salvarCardapio({ evitar: ev, motivos: reg }); toast(ing.length ? `Anotado: sem ${ing.join(", ").toLowerCase()} nas sugestões ✿` : "Anotado, obrigado! ✿"); },
   cdMeta: el => marcarMeta(el.dataset.v),
   cdMarmita: el => { const f = { ...(cardapio().marmitasFeitas || {}) }; f[el.dataset.v] = !f[el.dataset.v]; salvarCardapio({ marmitasFeitas: f }); },
   cdLimparCompras: async () => { if (!(await confirmar("Começar a lista de um mês novo? Os itens marcados voltam a ficar desmarcados.", "Novo mês"))) return; salvarCardapio({ compras: {} }); },
@@ -3012,9 +3114,9 @@ function cardAgua() {
 }
 function cardAlimentacao() {
   const sem = semanaC(), d = sem ? sem[diaSemana(hoje())] || {} : null, md = metasDia(hoje()), treino = diaDeTreino(hoje());
-  if (!d) return `<div class="card dia-alim"><div class="ch"><h3>Alimentação de hoje</h3></div><p class="hint">Monte seu cardápio da semana e as refeições de hoje aparecem aqui.</p><button class="btn sm" data-act="diaIrCardapio">Montar meu cardápio</button></div>`;
+  if (!d) return `<div class="card dia-alim"><div class="ch"><h3>Alimentação de hoje</h3></div><p class="hint">Monte sua dieta da semana e as refeições de hoje aparecem aqui.</p><button class="btn sm" data-act="diaIrCardapio">Montar minha dieta</button></div>`;
   const linhas = CD_REFS.filter(([r]) => r !== "pre" || treino).map(([r, n, e]) => { const p = prato(r, d[r]); return `<div class="li dia-ref ${md[r] ? "ok" : ""}"><button class="dia-ok" data-act="cdMeta" data-v="${r}" aria-label="Marcar">${md[r] ? "✓" : e}</button><div class="grow"><div class="s">${n}</div><div class="t">${p ? esc(p[1]) : "—"}</div></div></div>`; }).join("");
-  return `<div class="card dia-alim"><div class="ch"><h3>Alimentação de hoje</h3><button class="btn ghost sm" data-act="diaIrCardapio">Cardápio</button></div>${linhas}
+  return `<div class="card dia-alim"><div class="ch"><h3>Alimentação de hoje</h3><button class="btn ghost sm" data-act="diaIrCardapio">Dieta</button></div>${linhas}
     <div class="li"><div class="grow"><div class="s">${Math.round(kcalDia(hoje()))} kcal registradas · ${(diaS(hoje()).itens || []).length} alimento(s)</div></div><button class="btn ghost sm" data-act="novaComida">${ic("plus")}Registrar</button></div></div>`;
 }
 function cardTreinoSaude() {
@@ -3056,7 +3158,7 @@ VIEWS.inicio = () => {
   return ph(`${av}${saud}.`, dataLonga.charAt(0).toUpperCase() + dataLonga.slice(1), "", true) + `
   <div class="grid g2 dia-grade">${cardMatinal()}${cardAgua()}${cardAlimentacao()}${cardTreinoSaude()}${cardPendHoje()}${cardLembretes()}</div>
   <div class="card"><h3 style="margin-bottom:12px">Acesso rápido</h3><div class="quick">
-    <button data-act="diaIrCardapio">${ic("drop")}Cardápio</button>
+    <button data-act="diaIrCardapio">${ic("drop")}Minha dieta</button>
     <button data-act="ir" data-v="treinos" data-s="dia">${ic("dumbbell")}Treinar</button>
     <button data-act="novaPend">${ic("list")}Nova pendência</button>
     <button data-act="ir" data-v="saude" data-s="hoje">${ic("drop")}Água e alimentação</button>
@@ -3101,7 +3203,7 @@ function lembretesDevidos() {
   const l = lembCfg(), agora = hm(), md = metasDia(hoje()), L = [];
   if (l.refeicoes) {
     if (agora >= 7 * 60 + 30 && agora < 10 * 60 + 30 && !md.cafe) L.push({ id: "cafe", e: "☀️", t: "Já tomou café da manhã?", d: "Comer cedo ajuda a não passar mal ao longo do dia.", a: [["Tomei ✓", "cdMeta", "cafe"], ["Ver sugestão", "diaIrCardapio", ""]] });
-    if (agora >= 12 * 60 && agora < 14 * 60 + 30 && !md.almoco) L.push({ id: "almoco", e: "🍱", t: "Hora do almoço", d: "Esquenta a marmita! Refeição de verdade é o que segura a tarde.", a: [["Almocei ✓", "cdMeta", "almoco"], ["Ver cardápio", "diaIrCardapio", ""]] });
+    if (agora >= 12 * 60 && agora < 14 * 60 + 30 && !md.almoco) L.push({ id: "almoco", e: "🍱", t: "Hora do almoço", d: "Esquenta a marmita! Refeição de verdade é o que segura a tarde.", a: [["Almocei ✓", "cdMeta", "almoco"], ["Ver dieta", "diaIrCardapio", ""]] });
     if (agora >= 15 * 60 + 30 && agora < 17 * 60 + 30 && !md.lanche) L.push({ id: "lanche", e: "🍓", t: "Petisquinho da tarde", d: "Um lanchinho agora evita a fome de leão no jantar.", a: [["Comi ✓", "cdMeta", "lanche"], ["Ideias", "diaIrCardapio", ""]] });
     if (agora >= 19 * 60 + 30 && agora < 21 * 60 + 30 && !md.jantar) L.push({ id: "jantar", e: "🌙", t: "E o jantar?", d: "Algo leve já vale: uma sopa, omelete ou a sobra da marmita.", a: [["Jantei ✓", "cdMeta", "jantar"], ["Ideias", "diaIrCardapio", ""]] });
   }
