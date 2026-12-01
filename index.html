@@ -497,6 +497,50 @@ input[type=range]{width:100%}
 .lp-x{position:absolute;top:6px;right:10px;border:0;background:transparent;font-size:22px;color:var(--muted);cursor:pointer}
 @media (max-width:860px){ #lembPop{bottom:calc(84px + env(safe-area-inset-bottom))} }
 @media (prefers-reduced-motion:reduce){ .lp-emo{animation:none} }
+/* ===== efeitos e cores ===== */
+.fx-p{position:fixed;z-index:200;pointer-events:none;will-change:transform,opacity;line-height:1}
+#fxFesta{position:fixed;inset:0;z-index:190;display:grid;place-items:center;background:rgba(47,34,48,0);transition:background .3s;pointer-events:auto}
+#fxFesta.show{background:rgba(47,34,48,.25)}
+.fxf-card{background:var(--card);border-radius:28px;padding:26px 30px 22px;text-align:center;box-shadow:0 24px 60px rgba(47,34,48,.35);transform:scale(.6) translateY(30px);opacity:0;transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .3s;max-width:300px}
+#fxFesta.show .fxf-card{transform:scale(1) translateY(0);opacity:1}
+.fxf-emo{font-size:56px;line-height:1;animation:fxGira 1.2s ease-in-out infinite}
+.fxf-card b{display:block;font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--plum);margin-top:6px}
+.fxf-card p{margin:4px 0 0;color:var(--muted)}
+@keyframes fxGira{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.12)}}
+/* entrada das telas */
+#app.fx-entra .card,#app.fx-entra .kpi,#app.fx-entra .cd-prato,#app.fx-entra .cd-mini,#app.fx-entra .pcard{animation:fxEntra .5s cubic-bezier(.2,.8,.3,1) both}
+#app.fx-entra .card:nth-child(2),#app.fx-entra .cd-prato:nth-child(2){animation-delay:.05s} #app.fx-entra .card:nth-child(3),#app.fx-entra .cd-prato:nth-child(3){animation-delay:.1s}
+#app.fx-entra .card:nth-child(4),#app.fx-entra .cd-prato:nth-child(4){animation-delay:.15s} #app.fx-entra .card:nth-child(5),#app.fx-entra .cd-prato:nth-child(5){animation-delay:.2s} #app.fx-entra .card:nth-child(n+6){animation-delay:.25s}
+@keyframes fxEntra{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+/* toques mais vivos */
+.btn,.cd-chip,.cd-dia,.dia-humor button,.dia-ok,.cd-gosto button,.cd-opg button,.pc-dia,.chip{transition:transform .15s ease,box-shadow .2s,background .2s,border-color .2s}
+.btn:active,.cd-chip:active,.cd-dia:active,.dia-humor button:active,.dia-ok:active,.cd-gosto button:active,.cd-opg button:active,.pc-dia:active{transform:scale(.94)}
+@media (hover:hover){ .card{transition:transform .2s ease,box-shadow .25s} .dia-grade .card:hover,.cd-mini:hover,.cd-prato:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(74,35,64,.1)} }
+.dia-humor button.on span{animation:fxPulo .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes fxPulo{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+/* cores por assunto no Início */
+.dia-grade .card{position:relative;overflow:hidden;border:0}
+.dia-grade .card::before{content:"";position:absolute;left:0;right:0;top:0;height:5px}
+.dia-matinal{background:linear-gradient(160deg,#fff8e8,#fdf0f2)!important} .dia-matinal::before{background:linear-gradient(90deg,#f3c969,#f2a7bf)}
+.dia-agua{background:linear-gradient(160deg,#eef6fb,#f7fbfd)!important} .dia-agua::before{background:linear-gradient(90deg,#8fc1df,#b9dcef)}
+.dia-alim{background:linear-gradient(160deg,#fff3ea,#fdf8f3)!important} .dia-alim::before{background:linear-gradient(90deg,#f4b183,#e8a8b6)}
+.dia-saude{background:linear-gradient(160deg,#f4eefa,#fbf8fd)!important} .dia-saude::before{background:linear-gradient(90deg,#b48ad6,#8fa9cf)}
+.dia-pend{background:linear-gradient(160deg,#fdf0f3,#fcf8f9)!important} .dia-pend::before{background:linear-gradient(90deg,#e8a8b6,#c98b95)}
+.dia-lemb{background:linear-gradient(160deg,#f2f6ee,#fafcf8)!important} .dia-lemb::before{background:linear-gradient(90deg,#8fb39a,#c6dccb)}
+.dia-grade .li{border-color:rgba(74,35,64,.07)}
+/* copo d'água com onda */
+.dia-liq{position:relative;width:86px;height:86px;flex:0 0 86px;border-radius:50%;background:#e4f0f7;overflow:hidden;box-shadow:inset 0 0 0 4px #fff,0 6px 16px rgba(95,150,190,.25)}
+.dia-agua-nivel{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#9cccea,#6aa6cc);transition:height .8s cubic-bezier(.3,1.3,.5,1)}
+.dia-agua-nivel i{position:absolute;left:0;width:calc(100% + 40px);height:10px;top:-9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5 V10 H0Z' fill='%239cccea'/%3E%3C/svg%3E") repeat-x;background-size:40px 10px;animation:fxOnda 2.4s linear infinite}
+.dia-agua-nivel i+i{opacity:.7;animation-duration:3.6s;animation-direction:reverse;top:-11px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5 V10 H0Z' fill='%23b5dbf0'/%3E%3C/svg%3E");z-index:-1}
+@keyframes fxOnda{from{transform:translateX(-40px)}to{transform:translateX(0)}}
+.dia-liq b{position:absolute;inset:0;display:grid;place-items:center;color:#285f86;font-size:18px;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.dia-liq.cheio{animation:fxBrilho 2s ease-in-out infinite} @keyframes fxBrilho{0%,100%{box-shadow:inset 0 0 0 4px #fff,0 6px 16px rgba(95,150,190,.25)}50%{box-shadow:inset 0 0 0 4px #fff,0 0 0 8px rgba(143,193,223,.35)}}
+/* dieta mais colorida */
+.cd-prato.cafe .cd-emo{background:#fff1cf} .cd-prato.almoco .cd-emo{background:#e3f0e6} .cd-prato.lanche .cd-emo{background:#fbe3e8} .cd-prato.jantar .cd-emo{background:#e4ebf6} .cd-prato.pre .cd-emo{background:#ece2f5}
+.cd-chip.on,.cd-dia.on,.cd-abas button.on{background:linear-gradient(135deg,var(--plum),#8b4f7c)}
+.cd-metas{background:linear-gradient(160deg,#fbf6fd,#fff)!important}
+@media (prefers-reduced-motion:reduce){ .dia-agua-nivel i,.dia-liq.cheio,.fxf-emo,#app.fx-entra .card{animation:none!important} }
 /* CD-FIM */</style>
 </head>
 <body>
@@ -3375,7 +3419,7 @@ function cardAgua() {
   const ag = aguaDia(hoje()), meta = metaAgua(), pct = Math.min(1, ag / meta);
   const r = 34, c = 2 * Math.PI * r;
   return `<div class="card dia-agua"><div class="ch"><h3>Água</h3><button class="btn ghost sm" data-act="ir" data-v="saude" data-s="hoje">Abrir</button></div>
-    <div class="row" style="align-items:center;gap:16px"><div class="dia-gota"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="${r}" fill="none" stroke="#e2eef5" stroke-width="9"/><circle cx="40" cy="40" r="${r}" fill="none" stroke="#7fb0cf" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(c * pct).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 40 40)"/></svg><b>${Math.round(pct * 100)}%</b></div>
+    <div class="row" style="align-items:center;gap:16px"><div class="dia-liq ${pct >= 1 ? "cheio" : ""}"><div class="dia-agua-nivel" style="height:${Math.max(6, pct * 100)}%"><i></i><i></i></div><b>${Math.round(pct * 100)}%</b></div>
       <div class="grow"><div class="big" style="font-size:24px">${fmtMl(ag)}</div><p class="hint" style="margin:0 0 8px">de ${fmtMl(meta)} hoje</p>
         <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sec sm" data-act="aguaInicio" data-v="200">+ 200 ml</button><button class="btn sec sm" data-act="aguaInicio" data-v="300">+ 300 ml</button><button class="btn sec sm" data-act="aguaInicio" data-v="500">+ 500 ml</button></div></div></div></div>`;
 }
@@ -3528,6 +3572,68 @@ Object.assign(CHG, {
   lembHora: el => { if (!el.value) return; const l = { ...lembCfg(), horaTreino: el.value }; D.prefs = { ...D.prefs, lembretes: l }; salvarPrefs({ lembretes: l }); render(); },
 });
 document.addEventListener("change", e => { if (e.target.id === "diaFoco") salvarMatinal({ foco: e.target.value.trim() }); });
+
+// =================== EFEITOS: comemorações, partículas e transições ===================
+const FX_CALMO = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FX_CORES = ["#6b3a5e", "#b48ad6", "#e8a8b6", "#e6b84a", "#8fb39a", "#8fa9cf", "#f2a7bf"];
+function particulas(x, y, { n = 14, emojis = null, forca = 1, gravidade = 1 } = {}) {
+  if (FX_CALMO()) return;
+  for (let i = 0; i < n; i++) {
+    const el = document.createElement("span"); el.className = "fx-p";
+    if (emojis) { el.textContent = emojis[i % emojis.length]; el.style.fontSize = (14 + Math.random() * 10) + "px"; }
+    else { el.style.background = FX_CORES[i % FX_CORES.length]; const t = 5 + Math.random() * 6; el.style.width = t + "px"; el.style.height = (Math.random() < .5 ? t : t * 2.2) + "px"; el.style.borderRadius = Math.random() < .5 ? "50%" : "2px"; }
+    el.style.left = x + "px"; el.style.top = y + "px"; document.body.appendChild(el);
+    const ang = -Math.PI / 2 + (Math.random() - .5) * Math.PI * 1.3, v = (60 + Math.random() * 90) * forca;
+    const dx = Math.cos(ang) * v, dy = Math.sin(ang) * v, rot = (Math.random() - .5) * 720;
+    el.animate([
+      { transform: "translate(-50%,-50%) scale(.4) rotate(0deg)", opacity: 1 },
+      { transform: `translate(calc(-50% + ${dx * .8}px), calc(-50% + ${dy * .8}px)) scale(1) rotate(${rot * .6}deg)`, opacity: 1, offset: .55 },
+      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy + 70 * gravidade}px)) scale(.8) rotate(${rot}deg)`, opacity: 0 },
+    ], { duration: 900 + Math.random() * 500, easing: "cubic-bezier(.2,.7,.4,1)" }).onfinish = () => el.remove();
+  }
+}
+function onda(el) { if (!el || FX_CALMO()) return; el.animate([{ transform: "scale(1)" }, { transform: "scale(1.12)" }, { transform: "scale(.96)" }, { transform: "scale(1)" }], { duration: 420, easing: "ease-out" }); }
+function festaGrande(titulo, sub, emoji = "🎉") {
+  if (document.getElementById("fxFesta")) return;
+  const w = document.createElement("div"); w.id = "fxFesta";
+  w.innerHTML = `<div class="fxf-card"><div class="fxf-emo">${emoji}</div><b>${titulo}</b><p>${sub}</p></div>`;
+  document.body.appendChild(w); requestAnimationFrame(() => w.classList.add("show"));
+  if (!FX_CALMO()) { const W = innerWidth; for (let k = 0; k < 5; k++) setTimeout(() => particulas(W * (.15 + Math.random() * .7), innerHeight * .25, { n: 22, forca: 1.5, gravidade: 3 }), k * 160); }
+  const fecha = () => { w.classList.remove("show"); setTimeout(() => w.remove(), 350); };
+  w.addEventListener("click", fecha); setTimeout(fecha, 2600);
+}
+// quais ações comemoram e com quê
+const FX_ACOES = {
+  cdMeta: { emojis: ["✨", "💜", "🌸"] }, diaCheck: { emojis: ["✨", "🌼"] }, diaHumor: { emojis: null, n: 8 },
+  aguaInicio: { emojis: ["💧", "💦"], n: 10 }, agua: { emojis: ["💧", "💦"], n: 10 }, lembAgua: { emojis: ["💧", "💦"], n: 10 },
+  movPend: { emojis: null, n: 18 }, cdGosto: { emojis: ["💜", "👍", "✨"] }, cdMarmita: { emojis: ["🍱", "✨"] }, cdPfSalvar: { emojis: ["🥗", "✨", "💜"], n: 18 },
+  avSalvar: { emojis: ["✨", "🌸"], n: 16 }, lcFecharCodigo: { emojis: ["🌻", "✨"], n: 16 },
+};
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]"); if (!el) return; const cfg = FX_ACOES[el.dataset.act]; if (!cfg) return;
+  if (el.classList.contains("on") || el.closest(".ok")) return; // desmarcando: sem festa
+  if (el.dataset.act === "movPend" && el.dataset.v !== "resolvido") return;
+  if (el.dataset.act === "cdGosto" && el.dataset.v !== "1") return;
+  const r = el.getBoundingClientRect(); particulas(r.left + r.width / 2, r.top + r.height / 2, cfg); onda(el);
+}, true);
+document.addEventListener("change", e => { const el = e.target; if (el.matches && el.matches('[data-chg="cdCompra"]') && el.checked) { const r = el.getBoundingClientRect(); particulas(r.left + 10, r.top + 10, { n: 8, emojis: ["🛒", "✨"] }); } }, true);
+// metas grandes: água batida e dia completo
+const _addAguaFx = addAgua;
+addAgua = function (ml) { const antes = aguaDia(hoje()); _addAguaFx(ml); if (ml > 0 && !S.saudeDia && antes < metaAgua() && antes + ml >= metaAgua()) setTimeout(() => festaGrande("Meta de água batida!", "Seu corpo agradece. Continua assim 💧", "💧"), 250); };
+const _marcarMetaFx = marcarMeta;
+marcarMeta = async function (k) {
+  const antes = metasDia(hoje()); await _marcarMetaFx(k); const d = metasDia(hoje());
+  const lista = ["cafe", "almoco", "lanche", "jantar"].concat(diaDeTreino(hoje()) ? ["pre"] : []);
+  if (d[k] && lista.every(x => d[x]) && !lista.every(x => antes[x])) festaGrande("Dia completo!", "Você fez todas as refeições de hoje. Que orgulho! 🌻", "🌻");
+};
+// transição suave ao trocar de tela ou sub-aba
+let fxTelaAnt = "";
+const _renderTelaFx = renderTela;
+renderTela = function () {
+  _renderTelaFx();
+  const chave = S.tela + "|" + JSON.stringify(S.sub || {}) + "|" + (S.cdAba || "") + "|" + (S.pendVista || "");
+  if (chave !== fxTelaAnt) { const app = document.getElementById("app"); if (app && !FX_CALMO()) { app.classList.remove("fx-entra"); void app.offsetWidth; app.classList.add("fx-entra"); setTimeout(() => app.classList.remove("fx-entra"), 900); } fxTelaAnt = chave; }
+};
 
 init();
 </script>
