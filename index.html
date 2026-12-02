@@ -2463,6 +2463,9 @@ function contaLocal() {
       <div class="li"><span class="dot" style="background:var(--rose)"></span><div class="grow"><div class="t">Privado</div><div class="s">Só você vê suas finanças, treinos, saúde e anotações${S.owner ? ", inclusive a conta mestre" : ""}.</div></div></div>
       <div class="actions" style="justify-content:flex-start"><button class="btn ghost sm" data-act="lcBackup">Baixar cópia dos meus dados</button><button class="btn ghost sm" data-act="lcRestaurar">Restaurar cópia</button></div>
       <input type="file" id="lcArq" accept="application/json,.json" style="display:none"></div>
+    <div class="card lc-antigo"><h3>Trazer dados do app antigo</h3><p class="hint" style="margin:4px 0 10px">Usava o em dia. pelo link do Claude? Lá, toque em <b>Copiar meus dados</b>, volte aqui, cole abaixo e toque em Importar.</p>
+      <textarea id="lcColarTxt" rows="3" placeholder="Cole aqui os dados copiados" style="width:100%;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card)"></textarea>
+      <div class="actions" style="justify-content:flex-start"><button class="btn sm" data-act="lcColar">Importar meus dados</button></div></div>
   </div>
   ${instalada ? "" : `<div class="card instalar"><div class="row" style="align-items:center;gap:14px"><div class="inst-ic">${ic("download")}</div><div class="grow"><h3 style="margin:0">Instalar o em dia.</h3><div class="s">${S.podeInstalar ? "Coloque o app na tela inicial e abra direto, como um aplicativo, mesmo sem internet." : /iphone|ipad|ipod/i.test(navigator.userAgent) ? "No iPhone: toque em <b>Compartilhar</b> no Safari e depois em <b>Adicionar à Tela de Início</b>." : "No menu do navegador, toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>."}</div></div>${S.podeInstalar ? `<button class="btn" data-act="instalarApp">Instalar</button>` : ""}</div></div>`}
   ${S.owner ? `<div id="mestre">${S.mestre ? painelMestreLocal() : `<div class="card" style="margin-top:18px"><div class="empty">carregando contas…</div></div>`}</div>` : ""}`;
@@ -2610,6 +2613,12 @@ const ACT = {
   lcSalvarSenha: () => salvarSenhaLocal(),
   lcBackup: () => baixarBackup(),
   lcRestaurar: () => { const i = $("#lcArq"); if (i) { i.value = ""; i.click(); } },
+  lcColar: async () => {
+    const c = EMDIA.contaAtual(); const txt = (($("#lcColarTxt") || {}).value || "").trim(); if (!c || !txt) return toast("Cole os dados copiados do app antigo.");
+    let pacote; try { pacote = JSON.parse(txt.slice(txt.indexOf("{"), txt.lastIndexOf("}") + 1)); } catch { return toast("Não reconheci esses dados. Copie de novo no app antigo."); }
+    if (!(await confirmar("Trazer os dados do app antigo para esta conta? Eles entram junto com o que você já tem aqui.", "Importar"))) return;
+    try { const n = await EMDIA.importar(pacote, c.id); toast(`${n} registro(s) trazidos ✿`); setTimeout(() => location.reload(), 900); } catch { toast("Não reconheci esses dados. Copie de novo no app antigo."); }
+  },
   lcTentar: () => { S.lcStatus = null; S.lcSemNet = false; $("#app").innerHTML = telaContaLocal(); carregarStatusLocal(); },
   lcSync: () => { EMDIA.sincronizar(); toast("Sincronizando…"); },
   lcFecharCodigo: () => fechar(),
