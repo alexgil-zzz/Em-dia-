@@ -3637,6 +3637,10 @@ renderTela = function () {
 
 init();
 </script>
-<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").then(r => { r.addEventListener("updatefound", () => { const w = r.installing; w && w.addEventListener("statechange", () => { if (w.state === "installed" && navigator.serviceWorker.controller) { try { toast("Nova versão do em dia. pronta: feche e abra o app ✿"); } catch {} } }); }); }).catch(() => {}));</script>
+<script>if ("serviceWorker" in navigator) addEventListener("load", () => {
+  // sempre busca a versão nova e recarrega sozinho quando ela chega
+  let recarregou = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (recarregou) return; recarregou = true; location.reload(); });
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => { r.update(); document.addEventListener("visibilitychange", () => { if (!document.hidden) r.update(); }); setInterval(() => r.update(), 30 * 60000); }).catch(() => {});
+});</script>
 </body>
 </html>
